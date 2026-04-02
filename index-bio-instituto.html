@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Ludus Health — Bio Instituto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+        :root {
+            --primary: #06101c;
+            --accent: #00e6b8;
+            --accent-dark: #00c9a0;
+            --accent-glow: rgba(0, 230, 184, 0.1);
+            --gold: #f0c040;
+            --red: #ff4d6a;
+            --orange: #ffaa33;
+            --green: #00e6b8;
+            --text: #d8e2ec;
+            --text-muted: #7a8ba0;
+            --card-bg: rgba(14, 28, 48, 0.7);
+            --card-border: rgba(255,255,255,0.05);
+            --section-bg: #091525;
+            --glass: rgba(255,255,255,0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+        /* Ambient glow backgrounds */
+        .glow-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-wrap::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.07;
+            pointer-events: none;
+        }
+
+        .glow-tl::before { top: -200px; left: -200px; background: var(--accent); }
+        .glow-tr::before { top: -200px; right: -200px; left: auto; background: var(--gold); }
+        .glow-bl::before { bottom: -200px; left: -200px; top: auto; background: var(--accent); }
+        .glow-br::before { bottom: -200px; right: -200px; top: auto; left: auto; background: var(--gold); }
+
+        /* Confidential bar */
+        .topbar {
+            text-align: center;
+            padding: 14px 24px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6,16,28,0.85);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,230,184,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border: 1px solid rgba(0,230,184,0.25);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            background: rgba(0,230,184,0.04);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-metric {
+            text-align: center;
+        }
+
+        .hero-metric .val {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-metric .lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section-alt {
+            background: var(--section-bg);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Glass cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,230,184,0.08);
+        }
+
+        /* Profile Cards */
+        .profiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .profiles { grid-template-columns: 1fr; }
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .profile-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            flex-shrink: 0;
+        }
+
+        .profile-photo-sol {
+            background-image: linear-gradient(var(--card-bg), var(--card-bg)), linear-gradient(135deg, var(--accent), var(--gold));
+        }
+
+        .profile-photo-leandro {
+            background-image: linear-gradient(var(--card-bg), var(--card-bg)), linear-gradient(135deg, var(--gold), var(--accent));
+        }
+
+        .profile-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .profile-info .handle {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .profile-info .verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .verified-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3897f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #fff;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            flex: 1;
+            text-align: center;
+            padding: 14px 8px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 2px;
+        }
+
+        .profile-bio {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border-left: 3px solid rgba(0,230,184,0.2);
+        }
+
+        .profile-creds {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .profile-creds strong { color: #fff; }
+
+        /* Score bars */
+        .score-item {
+            margin-bottom: 14px;
+        }
+
+        .score-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            margin-bottom: 6px;
+        }
+
+        .score-label span:first-child { color: var(--text-muted); }
+        .score-label span:last-child { color: #fff; font-weight: 700; }
+
+        .score-bar {
+            height: 5px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .score-low { background: linear-gradient(90deg, var(--red), #ff6b81); }
+        .score-mid { background: linear-gradient(90deg, var(--orange), #ffc947); }
+        .score-high { background: linear-gradient(90deg, var(--accent), #4dffd2); }
+
+        /* Market */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .market-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .market-card {
+            text-align: center;
+            padding: 36px 20px;
+            position: relative;
+        }
+
+        .market-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .market-card:hover::after { opacity: 1; }
+
+        .market-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .market-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Comparison table */
+        .comparison {
+            overflow-x: auto;
+            margin-top: 56px;
+        }
+
+        .comparison table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison th, .comparison td {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .comparison th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .comparison td { color: var(--text-muted); }
+        .comparison tr:hover td { color: var(--text); }
+
+        /* Noise grid */
+        .noise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .noise-grid { grid-template-columns: 1fr; }
+        }
+
+        .noise-card h3 {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.58rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .badge-critical { background: rgba(255,77,106,0.12); color: var(--red); }
+        .badge-moderate { background: rgba(255,170,51,0.12); color: var(--orange); }
+        .badge-opportunity { background: rgba(0,230,184,0.12); color: var(--accent); }
+
+        .diag-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+        }
+
+        .diag-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .diag-positive { background: rgba(0,230,184,0.12); color: var(--green); }
+        .diag-warning { background: rgba(255,170,51,0.12); color: var(--orange); }
+        .diag-negative { background: rgba(255,77,106,0.12); color: var(--red); }
+
+        .diag-item strong { color: #fff; }
+
+        /* Positioning map */
+        .pos-map {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .pos-map { grid-template-columns: 1fr; }
+        }
+
+        .pos-box {
+            padding: 32px;
+            border-radius: 20px;
+        }
+
+        .pos-current {
+            background: rgba(255,77,106,0.04);
+            border: 1px solid rgba(255,77,106,0.12);
+        }
+
+        .pos-ideal {
+            background: rgba(0,230,184,0.04);
+            border: 1px solid rgba(0,230,184,0.12);
+        }
+
+        .pos-current h4 { color: var(--red); margin-bottom: 16px; font-size: 0.95rem; }
+        .pos-ideal h4 { color: var(--accent); margin-bottom: 16px; font-size: 0.95rem; }
+
+        .pos-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        /* Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .pillars { grid-template-columns: 1fr; }
+        }
+
+        .pillar-card { position: relative; overflow: hidden; }
+
+        .pillar-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(0,230,184,0.04);
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0,230,184,0.12), rgba(0,230,184,0.04));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0,230,184,0.1);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .pillar-card ul { list-style: none; }
+
+        .pillar-card li {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding: 7px 0 7px 22px;
+            position: relative;
+        }
+
+        .pillar-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+
+        /* Deliverables */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 56px;
+        }
+
+        @media (max-width: 768px) {
+            .deliverables-grid { grid-template-columns: 1fr; }
+        }
+
+        .deliverable-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .deliverable-card p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 48px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--gold), var(--accent));
+            border-radius: 1px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 44px;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            position: absolute;
+            left: -42px;
+            top: 4px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 12px rgba(0,230,184,0.3);
+        }
+
+        .timeline-item .time {
+            font-size: 0.68rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Pricing */
+        .pricing-card {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            border: 1px solid rgba(0,230,184,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+        }
+
+        .pricing-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin: 16px 0 4px;
+            letter-spacing: -2px;
+        }
+
+        .pricing-value span {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 0;
+        }
+
+        .pricing-period {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 36px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(0,230,184,0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .vesting-box {
+            background: rgba(0,230,184,0.04);
+            border: 1px solid rgba(0,230,184,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 32px;
+            text-align: left;
+        }
+
+        .vesting-box h4 {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .vesting-box > p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .vesting-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .vesting-table th, .vesting-table td {
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 0.82rem;
+        }
+
+        .vesting-table th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .vesting-table td {
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .vesting-highlight {
+            color: #fff !important;
+            font-weight: 700;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,230,184,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .cta-accent {
+            color: var(--accent) !important;
+            font-weight: 600 !important;
+            font-size: 1.15rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            letter-spacing: 0.5px;
+        }
+
+        footer p + p { margin-top: 6px; }
+
+        /* Smooth reveal animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero > * {
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero > *:nth-child(2) { animation-delay: 0.1s; }
+        .hero > *:nth-child(3) { animation-delay: 0.2s; }
+        .hero > *:nth-child(4) { animation-delay: 0.3s; }
+
+        /* Subtle divider */
+        .divider {
+            width: 60px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            margin: 0 auto 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">Documento confidencial &mdash; Ludus Health &times; Bio Instituto &mdash; Março 2026</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">&#9670; Proposta Comercial + Diagnóstico Estratégico</div>
+    <h1 class="serif">Bio Instituto merece um posicionamento à altura da sua <em>excelência clínica</em></h1>
+    <p class="hero-sub">Diagnóstico de marca, análise de mercado e proposta de parceria estratégica pela Ludus Health para Dra. Sol Ayala e Dr. Leandro Barreto.</p>
+    <div class="hero-metrics">
+        <div class="hero-metric">
+            <div class="val">202K+</div>
+            <div class="lbl">Seguidores combinados</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">+83%</div>
+            <div class="lbl">Crescimento do setor</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">2</div>
+            <div class="lbl">Unidades em SP</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">10</div>
+            <div class="lbl">Anos de história</div>
+        </div>
+    </div>
+</section>
+
+<!-- PERFIS -->
+<section class="section section-alt glow-wrap glow-tl">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Diagnóstico de Perfil</div>
+            <h2 class="section-title serif">Quem são Sol e Leandro hoje</h2>
+            <p class="section-desc">Análise detalhada do posicionamento atual baseada em presença digital, credenciais e percepção de marca.</p>
+        </div>
+
+        <div class="profiles">
+            <!-- SOL -->
+            <div class="card">
+                <div class="profile-top">
+                    <img class="profile-photo profile-photo-sol"
+                         src="sol-ayala-foto.png"
+                         alt="Dra. Sol Ayala"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display:none; width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--gold)); align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; color:var(--primary); flex-shrink:0;">SA</div>
+                    <div class="profile-info">
+                        <h3>Dra. Sol Ayala</h3>
+                        <div class="handle">@drasolayala</div>
+                        <div class="verified"><span class="verified-dot">&#10003;</span> Conta verificada</div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">46,1K</div>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3.072</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2.106</div>
+                        <div class="stat-label">Seguindo</div>
+                    </div>
+                </div>
+
+                <div class="profile-bio">
+                    "Auxílio o realinhamento entre Corpo Mente" &bull; Mestre em Terapia Neural &bull; Tratamento de Dor Crônica &bull; Avaliação Metabólica &bull; <strong>Medicina Humanizada</strong>
+                </div>
+
+                <div class="profile-creds">
+                    <strong>Credenciais:</strong> Médica Clínica Geral, Especialista em Dor, Nutróloga. Mestre em Terapia Neural. Sócia-Administradora do Bio Instituto (desde nov/2024).
+                </div>
+
+                <div class="score-item">
+                    <div class="score-label"><span>Clareza de posicionamento</span><span>35%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:35%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Autoridade percebida</span><span>55%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:55%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Consistência visual</span><span>30%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:30%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Funil de conversão</span><span>15%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:15%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Diferenciação competitiva</span><span>50%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:50%"></div></div>
+                </div>
+            </div>
+
+            <!-- LEANDRO -->
+            <div class="card">
+                <div class="profile-top">
+                    <img class="profile-photo profile-photo-leandro"
+                         src="https://yata-apix-fdd39808-8f61-4c95-8dd0-584395cbb9e3.s3-object.locaweb.com.br/7669610f74f54f1a8f3418b3a570927e.jpg"
+                         alt="Dr. Leandro Barreto"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display:none; width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--accent)); align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; color:var(--primary); flex-shrink:0;">LB</div>
+                    <div class="profile-info">
+                        <h3>Dr. Leandro Barreto</h3>
+                        <div class="handle">@dr.leandro_barreto</div>
+                        <div class="verified"><span class="verified-dot">&#10003;</span> Conta verificada</div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">156K</div>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1.389</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">274</div>
+                        <div class="stat-label">Seguindo</div>
+                    </div>
+                </div>
+
+                <div class="profile-bio">
+                    "Saúde com propósito. Ciência no corpo." &bull; Médico HC-FMUSP &bull; Palestrante &bull; Escritor &bull; <strong>Criador de Conteúdo Digital</strong>
+                </div>
+
+                <div class="profile-creds">
+                    <strong>Credenciais:</strong> Médico Assistente HC-FMUSP. Nutrologia (ABRAN), Medicina Ortomolecular, Psiquiatria (Einstein). Autor de "Antes Que o Corpo Grite". Fundador do Bio Instituto e do grupo Mais que Excelente.
+                </div>
+
+                <div class="score-item">
+                    <div class="score-label"><span>Clareza de posicionamento</span><span>40%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:40%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Autoridade percebida</span><span>70%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:70%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Consistência visual</span><span>25%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:25%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Funil de conversão</span><span>20%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:20%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Diferenciação competitiva</span><span>45%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:45%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MERCADO -->
+<section class="section glow-wrap glow-tr">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Contexto de Mercado</div>
+            <h2 class="section-title serif">Medicina Integrativa no Brasil:<br>o momento é agora</h2>
+            <p class="section-desc">O setor vive uma explosão de demanda. Quem se posicionar com clareza e profissionalismo agora captura a onda.</p>
+        </div>
+
+        <div class="market-grid">
+            <div class="card market-card">
+                <div class="market-number">+83%</div>
+                <div class="market-label">Crescimento de atendimentos em práticas integrativas (2022 &rarr; 2024)</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">~9M</div>
+                <div class="market-label">Brasileiros acessaram PICS pelo SUS em 2024</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">+14%</div>
+                <div class="market-label">Crescimento registrado pelo Ministério da Saúde em 2025</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">70%</div>
+                <div class="market-label">Dos brasileiros já recorreram a terapias integrativas</div>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <div style="text-align:center; margin-bottom:24px; margin-top:56px;">
+                <h3 class="section-title" style="font-size:1.4rem;">Benchmarks competitivos</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Profissional</th>
+                        <th>Seguidores</th>
+                        <th>Diferencial</th>
+                        <th>O que Sol/Leandro podem aprender</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Barakat</strong></td>
+                        <td>1,6M+</td>
+                        <td>Alimentação, intestino, longevidade</td>
+                        <td>Nicho claro + linguagem acessível ao público leigo</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Victor Sorrentino</strong></td>
+                        <td>3M+</td>
+                        <td>Longevidade, ciência dos alimentos</td>
+                        <td>Livro como porta de entrada + ecossistema de produtos</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Lair Ribeiro</strong></td>
+                        <td>2M+</td>
+                        <td>Nutrologia, palestras, cursos</td>
+                        <td>Múltiplas fontes de receita (livros, cursos, eventos)</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Fernando Lemos</strong></td>
+                        <td>500K+</td>
+                        <td>Low carb, medicina funcional</td>
+                        <td>Consistência editorial + frequência de conteúdo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- RUÍDOS -->
+<section class="section section-alt glow-wrap glow-bl">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Diagnóstico Estratégico</div>
+            <h2 class="section-title serif">Ruídos identificados e oportunidades</h2>
+            <p class="section-desc">Os pontos que estão limitando o crescimento e as alavancas prontas para serem ativadas.</p>
+        </div>
+
+        <div class="noise-grid">
+            <div class="card noise-card">
+                <h3><span class="badge badge-critical">Crítico</span> Posicionamento difuso</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Sol:</strong> Bio diz "Corpo e Mente", subtítulo "Medicina Humanizada", highlights de Terapia Neural, CBD, Hábitos Tóxicos — 4 narrativas diferentes competindo.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Leandro:</strong> Highlights de CAÇA RAIVA a NARCISISTAS. Conteúdo oscila entre entretenimento provocativo e autoridade médica — público não sabe se é influencer ou especialista.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-critical">Crítico</span> Funil inexistente</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Ambos usam página Canva como link na bio</strong> — sem landing page profissional, sem captura de leads, sem automação, sem remarketing.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Zero funil de ADS ativo</strong> — com 202K seguidores, nenhuma campanha converte audiência em consultas ou programas.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-moderate">Moderado</span> Identidade visual fragmentada</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Sol:</strong> Feed sem padrão tipográfico ou cromático. Highlights com nomes redundantes (3 variações de "Terapia Neural").</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Leandro:</strong> Estética pessoal forte, mas desconectada do Bio Instituto. Marca pessoal e clínica parecem entidades separadas.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-moderate">Moderado</span> Ativos subaproveitados</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>"Antes Que o Corpo Grite"</strong> — livro não usado como lead magnet nem destaque no perfil.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>HC-USP</strong> — maior selo de credibilidade médica do Brasil, mencionado na bio mas não explorado no conteúdo.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Mestrado em Terapia Neural</strong> — diferencial raríssimo, perdido entre highlights redundantes.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-opportunity">Oportunidade</span> Casal como marca conjunta</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-positive">+</div>
+                    <div><strong>Pouquíssimos concorrentes exploram essa narrativa.</strong> Casal médico que se complementa (ela: dor/neural, ele: integrativa/performance) é altamente diferenciador e humanizável.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-opportunity">Oportunidade</span> Mercado em explosão</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-positive">+</div>
+                    <div><strong>Timing perfeito:</strong> crescimento de 14% ao ano, 70% da população já busca terapias integrativas, e o SUS reforça a legitimidade. Posicionar agora é capturar antes da saturação.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pos-map">
+            <div class="pos-box pos-current">
+                <h4>&#9679; Posicionamento Atual</h4>
+                <p>
+                    <strong style="color:#fff;">Sol:</strong> "Médica que faz terapia neural e trata dor" — genérico e técnico demais.<br><br>
+                    <strong style="color:#fff;">Leandro:</strong> "Médico influencer que fala de saúde" — amplo demais, confunde autoridade com entretenimento.<br><br>
+                    <strong style="color:#fff;">Bio Instituto:</strong> "Clínica de medicina funcional integrativa" — institucional sem personalidade visível.
+                </p>
+            </div>
+            <div class="pos-box pos-ideal">
+                <h4>&#9670; Posicionamento Proposto</h4>
+                <p>
+                    <strong style="color:#fff;">Sol:</strong> "A especialista em Terapia Neural que liberta da dor crônica" — dona de um método, resultado claro.<br><br>
+                    <strong style="color:#fff;">Leandro:</strong> "O médico do HC-USP que une ciência e propósito para uma saúde integral" — credencial + missão.<br><br>
+                    <strong style="color:#fff;">Bio Instituto:</strong> "O instituto onde ciência de ponta encontra cuidado humano" — guarda-chuva que conecta ambos.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROPOSTA -->
+<section class="section glow-wrap glow-tr">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">O que a Ludus Health vai entregar</div>
+            <h2 class="section-title serif">3 pilares para transformar<br>posicionamento em faturamento</h2>
+        </div>
+
+        <div class="pillars">
+            <div class="card pillar-card">
+                <div class="pillar-number">01</div>
+                <div class="pillar-icon">&#9883;</div>
+                <h3>Atração &amp; Posicionamento</h3>
+                <ul>
+                    <li>Redesign de posicionamento pessoal (Sol + Leandro)</li>
+                    <li>Formatação estratégica do Instagram (bio, destaques, grid)</li>
+                    <li>Calendário editorial mensal com pilares de conteúdo</li>
+                    <li>Copywriting para posts e stories</li>
+                    <li>Design de criativos (carrosséis, cards, capas)</li>
+                    <li>Edição de vídeos (eles capturam, nós editamos)</li>
+                    <li>Funil de vendas com landing page profissional</li>
+                    <li>Copy e roteiro de anúncios</li>
+                    <li>Gestão de tráfego pago (Meta + Google Ads)</li>
+                </ul>
+            </div>
+
+            <div class="card pillar-card">
+                <div class="pillar-number">02</div>
+                <div class="pillar-icon">&#9878;</div>
+                <h3>Comercial &amp; Precificação</h3>
+                <ul>
+                    <li>Auditoria e ajuste de precificação dos serviços</li>
+                    <li>Estruturação de pacotes e ofertas de alto valor</li>
+                    <li>Avaliação do time interno</li>
+                    <li>Treinamento comercial para Sol e Leandro</li>
+                    <li>Treinamento do time em vendas e atendimento</li>
+                    <li>Scripts de atendimento e follow-up</li>
+                    <li>Implementação de CRM / gestão de leads</li>
+                </ul>
+            </div>
+
+            <div class="card pillar-card">
+                <div class="pillar-number">03</div>
+                <div class="pillar-icon">&#9881;</div>
+                <h3>Estratégia &amp; Crescimento</h3>
+                <ul>
+                    <li>Reunião estratégica quinzenal</li>
+                    <li>Dashboard de métricas (seguidores, leads, consultas, faturamento)</li>
+                    <li>Relatório mensal de performance</li>
+                    <li>Planejamento de lançamentos e campanhas</li>
+                    <li>Estratégia de marca conjunta (casal + Bio Instituto)</li>
+                    <li>Consultoria contínua de posicionamento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="deliverables-grid">
+            <div class="card deliverable-card">
+                <h4>Conteúdo Instagram (por perfil)</h4>
+                <p>12 a 16 posts mensais (feed + reels) com copy, criativo e hashtags estratégicas. Edição de até 8 vídeos/mês. Stories roteirizados semanais. Calendário editorial aprovado antecipadamente.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Funil de Vendas + Tráfego</h4>
+                <p>Landing page de alta conversão com otimização contínua. Campanhas de tráfego pago gerenciadas (investimento em mídia não incluso). Testes A/B e relatórios de performance.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Treinamento Comercial</h4>
+                <p>Workshops mensais de venda consultiva. Role-play de atendimento. Scripts de WhatsApp e telefone. Acompanhamento da taxa de conversão de leads em consultas.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Estratégia &amp; Suporte</h4>
+                <p>Reunião quinzenal de 1h. Grupo de WhatsApp para comunicação ágil. Relatório mensal com KPIs e próximos passos. Consultoria sob demanda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Roadmap</div>
+            <h2 class="section-title serif">Primeiros 90 dias</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Semana 1–2 &mdash; Imersão</div>
+                <h4>Onboarding + Diagnóstico Profundo</h4>
+                <p>Reunião de imersão com Sol e Leandro. Auditoria completa de perfis, site e processos comerciais. Mapeamento de persona ideal. Definição de posicionamento e narrativa de marca.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Semana 3–4 &mdash; Fundação</div>
+                <h4>Identidade + Estrutura</h4>
+                <p>Redesign dos perfis Instagram. Criação da landing page. Início do calendário editorial. Setup das campanhas de tráfego. Primeiro treinamento comercial.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Mês 2 &mdash; Aceleração</div>
+                <h4>Conteúdo + Funil Ativo</h4>
+                <p>Produção de conteúdo a todo vapor. Funil rodando com tráfego pago. Ajustes de precificação implementados. Segundo treinamento comercial.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Mês 3 &mdash; Otimização</div>
+                <h4>Métricas + Refinamento</h4>
+                <p>Primeiro relatório completo de resultados. Otimização de campanhas com dados reais. Refinamento de scripts comerciais. Planejamento do próximo trimestre.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section glow-wrap glow-br">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title serif">Uma parceria de crescimento mútuo</h2>
+        </div>
+
+        <div class="card pricing-card">
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">Mensalidade fixa</p>
+            <div class="pricing-value">R$ 12.000 <span>/mês</span></div>
+            <div class="pricing-period">Contrato de 12 meses &bull; 3 departamentos integrados</div>
+
+            <ul class="pricing-features">
+                <li><span class="check">&#10003;</span> Posicionamento e gestão de marca pessoal (2 perfis)</li>
+                <li><span class="check">&#10003;</span> Conteúdo completo: copy, criativos, edição de vídeo</li>
+                <li><span class="check">&#10003;</span> Calendário editorial estratégico mensal</li>
+                <li><span class="check">&#10003;</span> Funil de vendas com landing page profissional</li>
+                <li><span class="check">&#10003;</span> Gestão de tráfego pago (Meta + Google Ads)</li>
+                <li><span class="check">&#10003;</span> Ajuste de precificação de produtos e serviços</li>
+                <li><span class="check">&#10003;</span> Avaliação e treinamento do time interno</li>
+                <li><span class="check">&#10003;</span> Treinamento comercial para Sol e Leandro</li>
+                <li><span class="check">&#10003;</span> Reunião estratégica quinzenal + relatório mensal</li>
+                <li><span class="check">&#10003;</span> Consultoria contínua + grupo de WhatsApp</li>
+            </ul>
+
+            <div class="vesting-box">
+                <h4>Modelo de Vesting por Faturamento</h4>
+                <p>Nosso crescimento é atrelado ao de vocês. A cada 25% de aumento no faturamento, a mensalidade sobe proporcionalmente — incentivos 100% alinhados.</p>
+                <table class="vesting-table">
+                    <thead>
+                        <tr>
+                            <th>Crescimento</th>
+                            <th>Ajuste</th>
+                            <th>Mensalidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Base (atual)</td>
+                            <td>—</td>
+                            <td class="vesting-highlight">R$ 12.000</td>
+                        </tr>
+                        <tr>
+                            <td>+25%</td>
+                            <td>+25%</td>
+                            <td class="vesting-highlight">R$ 15.000</td>
+                        </tr>
+                        <tr>
+                            <td>+50%</td>
+                            <td>+50%</td>
+                            <td class="vesting-highlight">R$ 18.000</td>
+                        </tr>
+                        <tr>
+                            <td>+75%</td>
+                            <td>+75%</td>
+                            <td class="vesting-highlight">R$ 21.000</td>
+                        </tr>
+                        <tr>
+                            <td>+100%</td>
+                            <td>+100%</td>
+                            <td class="vesting-highlight">R$ 24.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2 class="serif">Vamos construir isso juntos?</h2>
+    <p>A medicina integrativa está em expansão. O Bio Instituto tem credenciais, audiência e propósito. Falta a estratégia certa para transformar tudo isso em crescimento real.</p>
+    <p class="cta-accent">A Ludus Health é essa estratégia.</p>
+</section>
+
+<footer>
+    <p>Ludus Health &mdash; Proposta Comercial Confidencial &mdash; Março 2026</p>
+    <p>Preparado exclusivamente para Dra. Sol Ayala e Dr. Leandro Barreto &mdash; Bio Instituto</p>
+</footer>
+
+</body>
+</html>

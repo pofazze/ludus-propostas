@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Ludus Health — Dra. Maíra Soliani & Dr. André Del Negro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+        :root {
+            --primary: #06101c;
+            --accent: #00e6b8;
+            --accent-dark: #00c9a0;
+            --accent-glow: rgba(0, 230, 184, 0.1);
+            --gold: #f0c040;
+            --red: #ff4d6a;
+            --orange: #ffaa33;
+            --green: #00e6b8;
+            --text: #d8e2ec;
+            --text-muted: #7a8ba0;
+            --card-bg: rgba(14, 28, 48, 0.7);
+            --card-border: rgba(255,255,255,0.05);
+            --section-bg: #091525;
+            --glass: rgba(255,255,255,0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+        .glow-wrap { position: relative; overflow: hidden; }
+        .glow-wrap::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .glow-tl::before { top: -200px; left: -200px; background: var(--accent); }
+        .glow-tr::before { top: -200px; right: -200px; left: auto; background: var(--gold); }
+        .glow-bl::before { bottom: -200px; left: -200px; top: auto; background: var(--accent); }
+        .glow-br::before { bottom: -200px; right: -200px; top: auto; left: auto; background: var(--gold); }
+
+        .topbar {
+            text-align: center;
+            padding: 14px 24px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6,16,28,0.85);
+        }
+
+        .logo-bar {
+            display: flex;
+            justify-content: center;
+            padding: 32px 24px 0;
+        }
+
+        .logo-bar img {
+            height: 36px;
+            opacity: 0.7;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,230,184,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border: 1px solid rgba(0,230,184,0.25);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            background: rgba(0,230,184,0.04);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-metric { text-align: center; }
+        .hero-metric .val {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-metric .lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        .section { padding: 100px 24px; }
+        .section-alt { background: var(--section-bg); }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,230,184,0.08);
+        }
+
+        .profiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        @media (max-width: 768px) { .profiles { grid-template-columns: 1fr; } }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .avatar-maira { background: linear-gradient(135deg, var(--accent), var(--gold)); }
+        .avatar-andre { background: linear-gradient(135deg, var(--gold), var(--accent)); }
+
+        .profile-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 2px; }
+        .profile-info .handle { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+        .profile-info .verified {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .verified-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3897f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: #fff;
+        }
+
+        .profile-stats { display: flex; gap: 16px; margin-bottom: 24px; }
+        .stat {
+            flex: 1;
+            text-align: center;
+            padding: 14px 8px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+        }
+        .stat-value { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .stat-label {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 2px;
+        }
+
+        .profile-bio {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            border-left: 3px solid rgba(0,230,184,0.2);
+        }
+
+        .profile-creds { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px; }
+        .profile-creds strong { color: #fff; }
+
+        .score-item { margin-bottom: 12px; }
+        .score-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 5px; }
+        .score-label span:first-child { color: var(--text-muted); }
+        .score-label span:last-child { color: #fff; font-weight: 700; }
+        .score-bar { height: 5px; background: rgba(255,255,255,0.04); border-radius: 10px; overflow: hidden; }
+        .score-fill { height: 100%; border-radius: 10px; transition: width 1.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+        .score-low { background: linear-gradient(90deg, var(--red), #ff6b81); }
+        .score-mid { background: linear-gradient(90deg, var(--orange), #ffc947); }
+        .score-high { background: linear-gradient(90deg, var(--accent), #4dffd2); }
+
+        .market-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        @media (max-width: 768px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
+        .market-card { text-align: center; padding: 36px 20px; position: relative; }
+        .market-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .market-card:hover::after { opacity: 1; }
+        .market-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        .market-label { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+        .comparison { overflow-x: auto; margin-top: 56px; }
+        .comparison table { width: 100%; border-collapse: collapse; }
+        .comparison th, .comparison td {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .comparison th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .comparison td { color: var(--text-muted); }
+        .comparison tr:hover td { color: var(--text); }
+
+        .noise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 768px) { .noise-grid { grid-template-columns: 1fr; } }
+        .noise-card h3 {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            font-size: 0.58rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+        .badge-critical { background: rgba(255,77,106,0.12); color: var(--red); }
+        .badge-moderate { background: rgba(255,170,51,0.12); color: var(--orange); }
+        .badge-opportunity { background: rgba(0,230,184,0.12); color: var(--accent); }
+
+        .diag-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; font-size: 0.85rem; }
+        .diag-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .diag-positive { background: rgba(0,230,184,0.12); color: var(--green); }
+        .diag-warning { background: rgba(255,170,51,0.12); color: var(--orange); }
+        .diag-negative { background: rgba(255,77,106,0.12); color: var(--red); }
+        .diag-item strong { color: #fff; }
+
+        .pos-map { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+        @media (max-width: 768px) { .pos-map { grid-template-columns: 1fr; } }
+        .pos-box { padding: 32px; border-radius: 20px; }
+        .pos-current { background: rgba(255,77,106,0.04); border: 1px solid rgba(255,77,106,0.12); }
+        .pos-ideal { background: rgba(0,230,184,0.04); border: 1px solid rgba(0,230,184,0.12); }
+        .pos-current h4 { color: var(--red); margin-bottom: 16px; font-size: 0.95rem; }
+        .pos-ideal h4 { color: var(--accent); margin-bottom: 16px; font-size: 0.95rem; }
+        .pos-box p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.9; }
+
+        .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
+        .pillar-card { position: relative; overflow: hidden; }
+        .pillar-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(0,230,184,0.04);
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0,230,184,0.12), rgba(0,230,184,0.04));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0,230,184,0.1);
+        }
+        .pillar-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+        .pillar-card ul { list-style: none; }
+        .pillar-card li {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            padding: 7px 0 7px 22px;
+            position: relative;
+        }
+        .pillar-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 8px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+
+        .deliverables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+        @media (max-width: 768px) { .deliverables-grid { grid-template-columns: 1fr; } }
+        .deliverable-card h4 { font-size: 0.95rem; margin-bottom: 12px; color: var(--accent); }
+        .deliverable-card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.8; }
+
+        .timeline { position: relative; padding-left: 48px; max-width: 720px; margin: 0 auto; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--gold), var(--accent));
+            border-radius: 1px;
+        }
+        .timeline-item { position: relative; margin-bottom: 44px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            position: absolute;
+            left: -42px;
+            top: 4px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 12px rgba(0,230,184,0.3);
+        }
+        .timeline-item .time {
+            font-size: 0.68rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .timeline-item h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+        .timeline-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+        .pricing-card {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            border: 1px solid rgba(0,230,184,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+        }
+        .pricing-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin: 16px 0 4px;
+            letter-spacing: -2px;
+        }
+        .pricing-value span {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 0;
+        }
+        .pricing-period { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 32px; font-weight: 300; }
+        .pricing-features { list-style: none; text-align: left; margin-bottom: 36px; }
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(0,230,184,0.1);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .vesting-box {
+            background: rgba(0,230,184,0.04);
+            border: 1px solid rgba(0,230,184,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 32px;
+            text-align: left;
+        }
+        .vesting-box h4 { color: var(--gold); font-size: 0.95rem; margin-bottom: 10px; text-align: center; }
+        .vesting-box > p { font-size: 0.84rem; color: var(--text-muted); text-align: center; margin-bottom: 20px; }
+        .vesting-table { width: 100%; border-collapse: collapse; }
+        .vesting-table th, .vesting-table td { padding: 12px 16px; text-align: center; font-size: 0.82rem; }
+        .vesting-table th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .vesting-table td { color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.02); }
+        .vesting-highlight { color: #fff !important; font-weight: 700; }
+
+        .cta-section {
+            text-align: center;
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,230,184,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            font-weight: 300;
+        }
+        .cta-accent { color: var(--accent) !important; font-weight: 600 !important; font-size: 1.15rem; }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            letter-spacing: 0.5px;
+        }
+        footer p + p { margin-top: 6px; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero > * { animation: fadeUp 0.8s ease both; }
+        .hero > *:nth-child(2) { animation-delay: 0.1s; }
+        .hero > *:nth-child(3) { animation-delay: 0.2s; }
+        .hero > *:nth-child(4) { animation-delay: 0.3s; }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            margin: 0 auto 40px;
+        }
+
+        .book-highlight {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 28px;
+            background: rgba(240,192,64,0.04);
+            border: 1px solid rgba(240,192,64,0.12);
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        .book-highlight .book-icon {
+            font-size: 2.8rem;
+            flex-shrink: 0;
+        }
+        .book-highlight h4 { color: var(--gold); font-size: 0.95rem; margin-bottom: 6px; }
+        .book-highlight p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; }
+
+        @media (max-width: 768px) {
+            .book-highlight { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">Documento confidencial &mdash; Ludus Health &times; Dra. Maira Soliani & Dr. Andre Del Negro &mdash; Abril 2026</div>
+
+<div class="logo-bar">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQ1OCIgaGVpZ2h0PSIyNTMiIHZpZXdCb3g9IjAgMCAxNDU4IDI1MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwNS4yNiAxNzQuNjI2SDMwNi43MDZDMzA5LjA0OSAxNzQuNjI2IDMxMC45MDkgMTczLjc5OSAzMTIuMjg3IDE3Mi4xNDVDMzEzLjgwMyAxNzAuNDkyIDMxNC41NjEgMTY4LjM1NiAzMTQuNTYxIDE2NS43MzdWNDQuMTk1OUMzMTQuNTYxIDQxLjQzOTkgMzEzLjgwMyAzOS4zMDM5IDMxMi4yODcgMzcuNzg4MUMzMTAuOTA5IDM2LjEzNDUgMzA5LjA0OSAzNS4zMDc3IDMwNi43MDYgMzUuMzA3N0gzMDUuMjZWMjkuOTMzNEgzNDkuNDk0VjM1LjMwNzdIMzQ4LjI1NEMzNDUuOTExIDM1LjMwNzcgMzQzLjk4MiAzNi4xMzQ1IDM0Mi40NjYgMzcuNzg4MUMzNDAuOTUgMzkuMzAzOSAzNDAuMTkyIDQxLjQzOTkgMzQwLjE5MiA0NC4xOTU5VjE3NC42MjZIMzcyLjQzOEMzNzkuMTkgMTc0LjYyNiAzODQuMzU4IDE3Mi42MjggMzg3Ljk0MSAxNjguNjMxQzM5MS41MjQgMTY0LjYzNSAzOTQuMjggMTU4LjIyNyAzOTYuMjA5IDE0OS40MDhINDAxLjU4M1YxODBIMzA1LjI2VjE3NC42MjZaTTQ4MS43MjEgOTMuNTk4QzQ4MS43MjEgOTAuNDI4NiA0ODEuMTcgODguMTU0OCA0ODAuMDY4IDg2Ljc3NjhDNDc5LjEwMyA4NS4yNjEgNDc3LjAzNiA4NC41MDMxIDQ3My44NjYgODQuNTAzMUg0NzIuNDJWNzkuMTI4OEM0NzguMjA3IDc4Ljg1MzIgNDgzLjc4OCA3OC4zNzA5IDQ4OS4xNjMgNzcuNjgxOEM0OTQuNTM3IDc2Ljk5MjggNTAwLjI1NiA3NS4zMzkyIDUwNi4zMTkgNzIuNzIxVjE2NS43MzdDNTA2LjMxOSAxNjguOTA3IDUwNi44NyAxNzEuMTgxIDUwNy45NzMgMTcyLjU1OUM1MDkuMDc1IDE3My45MzcgNTExLjIxMSAxNzQuNjI2IDUxNC4zOCAxNzQuNjI2SDUxNS42MjFWMTgwSDQ4MS43MjFWMTU3LjQ2OUM0ODAuMjA1IDE2MC43NzcgNDc4LjIwNyAxNjMuOTQ2IDQ3NS43MjcgMTY2Ljk3OEM0NzMuMjQ2IDE2OS44NzIgNDcwLjM1MyAxNzIuNDkgNDY3LjA0NSAxNzQuODMyQzQ2My44NzYgMTc3LjAzNyA0NjAuMjkzIDE3OC43NiA0NTYuMjk3IDE4MEM0NTIuMyAxODEuMzc4IDQ0OC4wMjkgMTgyLjA2NyA0NDMuNDgxIDE4Mi4wNjdDNDM4Ljc5NiAxODIuMDY3IDQzNC4zMTcgMTgxLjM3OCA0MzAuMDQ1IDE4MEM0MjUuNzczIDE3OC40ODQgNDIyLjA1MyAxNzYuMjEgNDE4Ljg4MyAxNzMuMTc5QzQxNS43MTQgMTcwLjAwOSA0MTMuMTY1IDE2Ni4wMTMgNDExLjIzNSAxNjEuMTlDNDA5LjQ0NCAxNTYuMzY3IDQwOC41NDggMTUwLjU3OSA0MDguNTQ4IDE0My44MjdWOTMuNTk4QzQwOC41NDggOTAuNDI4NiA0MDcuOTk3IDg4LjE1NDggNDA2Ljg5NSA4Ni43NzY4QzQwNS43OTIgODUuMjYxIDQwMy43MjUgODQuNTAzMSA0MDAuNjkzIDg0LjUwMzFIMzk5LjI0N1Y3OS4xMjg4QzQwNS4wMzQgNzguODUzMiA0MTAuNjE1IDc4LjM3MDkgNDE1Ljk5IDc3LjY4MThDNDIxLjM2NCA3Ni45OTI4IDQyNy4wODMgNzUuMzM5MiA0MzMuMTQ2IDcyLjcyMVYxNDIuMzhDNDMzLjE0NiAxNTIuNTc3IDQzNS4wNzUgMTU5Ljg4MSA0MzguOTM0IDE2NC4yOTFDNDQyLjkzIDE2OC43IDQ0Ny44OTEgMTcwLjkwNSA0NTMuODE2IDE3MC45MDVDNDU4LjIyNiAxNzAuOTA1IDQ2Mi4wODQgMTcwLjAwOSA0NjUuMzkyIDE2OC4yMThDNDY4LjgzNyAxNjYuMjg5IDQ3MS43MzEgMTYzLjg3NyA0NzQuMDczIDE2MC45ODNDNDc2LjU1NCAxNTcuOTUyIDQ3OC40MTQgMTU0LjY0NCA0NzkuNjU0IDE1MS4wNjJDNDgwLjg5NCAxNDcuMzQxIDQ4MS41ODMgMTQzLjYyIDQ4MS43MjEgMTM5LjlWOTMuNTk4Wk02MTguMjA0IDE2NS43MzdDNjE4LjIwNCAxNjguMzU2IDYxOC44OTMgMTcwLjQ5MiA2MjAuMjcxIDE3Mi4xNDVDNjIxLjc4NiAxNzMuNzk5IDYyMy43MTYgMTc0LjYyNiA2MjYuMDU4IDE3NC42MjZINjI3LjUwNVYxODBINTkzLjYwNlYxNTguOTE2QzU5MC44NSAxNjUuMjU1IDU4Ni41NzggMTcwLjY5OCA1ODAuNzkgMTc1LjI0NkM1NzUuMTQgMTc5Ljc5MyA1NjcuOTc1IDE4Mi4wNjcgNTU5LjI5MyAxODIuMDY3QzU1Mi45NTQgMTgyLjA2NyA1NDcuMjM1IDE4MC43NTggNTQyLjEzNyAxNzguMTRDNTM3LjE3NiAxNzUuNTIxIDUzMi45MDQgMTcxLjg3IDUyOS4zMjEgMTY3LjE4NEM1MjUuODc2IDE2Mi4zNjEgNTIzLjE4OSAxNTYuNTA1IDUyMS4yNiAxNDkuNjE1QzUxOS4zMyAxNDIuNzI0IDUxOC4zNjYgMTM1LjA3NiA1MTguMzY2IDEyNi42NzFDNTE4LjM2NiAxMTguMjY1IDUxOS4zMyAxMTAuNjE3IDUyMS4yNiAxMDMuNzI2QzUyMy4xODkgOTYuODM2NCA1MjUuODc2IDkwLjk3OTggNTI5LjMyMSA4Ni4xNTY3QzUzMi45MDQgODEuMTk1OCA1MzcuMjQ1IDc3LjQwNjIgNTQyLjM0MyA3NC43ODhDNTQ3LjQ0MiA3Mi4wMzE5IDU1My4xNjEgNzAuNjUzOSA1NTkuNSA3MC42NTM5QzU2OC4xODEgNzAuNjUzOSA1NzUuMzQ3IDcyLjkyNzcgNTgwLjk5NyA3Ny40NzUxQzU4Ni42NDcgODIuMDIyNiA1OTAuODUgODcuNDY1OCA1OTMuNjA2IDkzLjgwNDdWNTAuNjAzN0M1OTMuNjA2IDQ3LjQzNDIgNTkzLjA1NSA0NS4xNjA1IDU5MS45NTIgNDMuNzgyNUM1OTAuODUgNDIuNDA0NSA1ODguNzE0IDQxLjcxNTUgNTg1LjU0NCA0MS43MTU1SDU4NC4zMDRWMzYuMzQxMkM1OTAuMDkyIDM2LjA2NTYgNTk1LjY3MyAzNS41ODMzIDYwMS4wNDcgMzQuODk0M0M2MDYuNDIxIDM0LjA2NzQgNjEyLjE0IDMyLjQxMzggNjE4LjIwNCAyOS45MzM0VjE2NS43MzdaTTU3MC4wNDIgMTcwLjkwNUM1NzQuMDM4IDE3MC45MDUgNTc3LjQ4MyAxNzAuMDA5IDU4MC4zNzcgMTY4LjIxOEM1ODMuMjcxIDE2Ni4yODkgNTg1LjY4MiAxNjMuODc3IDU4Ny42MTEgMTYwLjk4M0M1ODkuNTQxIDE1Ny45NTIgNTkwLjk4OCAxNTQuNjQ0IDU5MS45NTIgMTUxLjA2MkM1OTIuOTE3IDE0Ny4zNDEgNTkzLjQ2OCAxNDMuNjIgNTkzLjYwNiAxMzkuOVYxMTMuMDI4QzU5My40NjggMTA5LjMwNyA1OTIuOTE3IDEwNS42NTYgNTkxLjk1MiAxMDIuMDczQzU5MC45ODggOTguMzUyMiA1ODkuNTQxIDk0Ljk3NiA1ODcuNjExIDkxLjk0NDRDNTg1LjY4MiA4OC45MTI3IDU4My4yNzEgODYuNTAxMiA1ODAuMzc3IDg0LjcwOThDNTc3LjQ4MyA4Mi43ODA1IDU3NC4wMzggODEuODE1OSA1NzAuMDQyIDgxLjgxNTlDNTY1LjkwOCA4MS44MTU5IDU2Mi4xODcgODIuOTE4MyA1NTguODggODUuMTIzMkM1NTUuNzEgODcuMzI4IDU1Mi45NTQgOTAuNDI4NSA1NTAuNjEyIDk0LjQyNDhDNTQ4LjQwNyA5OC4yODMzIDU0Ni42ODQgMTAzLjAzNyA1NDUuNDQ0IDEwOC42ODdDNTQ0LjM0MiAxMTQuMTk5IDU0My43OSAxMjAuMjYzIDU0My43OSAxMjYuODc3QzU0My43OSAxMzMuNDkyIDU0NC4zNDIgMTM5LjU1NSA1NDUuNDQ0IDE0NS4wNjdDNTQ2LjY4NCAxNTAuNDQxIDU0OC40MDcgMTU1LjA1OCA1NTAuNjEyIDE1OC45MTZDNTUyLjk1NCAxNjIuNjM3IDU1NS43MSAxNjUuNiA1NTguODggMTY3LjgwNUM1NjIuMTg3IDE2OS44NzIgNTY1LjkwOCAxNzAuOTA1IDU3MC4wNDIgMTcwLjkwNVpNNzA5LjEzNSA5My41OThDNzA5LjEzNSA5MC40Mjg2IDcwOC41ODQgODguMTU0OCA3MDcuNDgyIDg2Ljc3NjhDNzA2LjUxNyA4NS4yNjEgNzA0LjQ1IDg0LjUwMzEgNzAxLjI4IDg0LjUwMzFINjk5LjgzNFY3OS4xMjg4QzcwNS42MjEgNzguODUzMiA3MTEuMjAyIDc4LjM3MDkgNzE2LjU3NyA3Ny42ODE4QzcyMS45NTEgNzYuOTkyOCA3MjcuNjcgNzUuMzM5MiA3MzMuNzMzIDcyLjcyMVYxNjUuNzM3QzczMy43MzMgMTY4LjkwNyA3MzQuMjg0IDE3MS4xODEgNzM1LjM4NyAxNzIuNTU5QzczNi40ODkgMTczLjkzNyA3MzguNjI1IDE3NC42MjYgNzQxLjc5NCAxNzQuNjI2SDc0My4wMzVWMTgwSDcwOS4xMzVWMTU3LjQ2OUM3MDcuNjE5IDE2MC43NzcgNzA1LjYyMSAxNjMuOTQ2IDcwMy4xNDEgMTY2Ljk3OEM3MDAuNjYgMTY5Ljg3MiA2OTcuNzY3IDE3Mi40OSA2OTQuNDU5IDE3NC44MzJDNjkxLjI5IDE3Ny4wMzcgNjg3LjcwNyAxNzguNzYgNjgzLjcxMSAxODBDNjc5LjcxNCAxODEuMzc4IDY3NS40NDMgMTgyLjA2NyA2NzAuODk1IDE4Mi4wNjdDNjY2LjIxIDE4Mi4wNjcgNjYxLjczMSAxODEuMzc4IDY1Ny40NTkgMTgwQzY1My4xODggMTc4LjQ4NCA2NDkuNDY3IDE3Ni4yMSA2NDYuMjk3IDE3My4xNzlDNjQzLjEyOCAxNzAuMDA5IDY0MC41NzkgMTY2LjAxMyA2MzguNjQ5IDE2MS4xOUM2MzYuODU4IDE1Ni4zNjcgNjM1Ljk2MiAxNTAuNTc5IDYzNS45NjIgMTQzLjgyN1Y5My41OThDNjM1Ljk2MiA5MC40Mjg2IDYzNS40MTEgODguMTU0OCA2MzQuMzA5IDg2Ljc3NjhDNjMzLjIwNiA4NS4yNjEgNjMxLjEzOSA4NC41MDMxIDYyOC4xMDggODQuNTAzMUg2MjYuNjYxVjc5LjEyODhDNjMyLjQ0OCA3OC44NTMyIDYzOC4wMjkgNzguMzcwOSA2NDMuNDA0IDc3LjY4MThDNjQ4Ljc3OCA3Ni45OTI4IDY1NC40OTcgNzUuMzM5MiA2NjAuNTYgNzIuNzIxVjE0Mi4zOEM2NjAuNTYgMTUyLjU3NyA2NjIuNDg5IDE1OS44ODEgNjY2LjM0OCAxNjQuMjkxQzY3MC4zNDQgMTY4LjcgNjc1LjMwNSAxNzAuOTA1IDY4MS4yMyAxNzAuOTA1QzY4NS42NCAxNzAuOTA1IDY4OS40OTggMTcwLjAwOSA2OTIuODA2IDE2OC4yMThDNjk2LjI1MSAxNjYuMjg5IDY5OS4xNDUgMTYzLjg3NyA3MDEuNDg3IDE2MC45ODNDNzAzLjk2OCAxNTcuOTUyIDcwNS44MjggMTU0LjY0NCA3MDcuMDY4IDE1MS4wNjJDNzA4LjMwOCAxNDcuMzQxIDcwOC45OTcgMTQzLjYyIDcwOS4xMzUgMTM5LjlWOTMuNTk4Wk03ODguNTQ4IDcwLjY1MzlDNzkyLjI2OSA3MC42NTM5IDc5Ni4xMjcgNzEuMDY3MyA4MDAuMTIzIDcxLjg5NDJDODA0LjEyIDcyLjcyMSA4MDcuODQgNzQuMDMwMSA4MTEuMjg1IDc1LjgyMTVDODE0LjczIDc3LjYxMjkgODE3LjYyNCA3OS44ODY3IDgxOS45NjcgODIuNjQyN0M4MjIuMzEgODUuMzk4OCA4MjMuNzU3IDg4LjYzNzEgODI0LjMwOCA5Mi4zNTc4QzgyNC41ODMgOTUuNTI3MiA4MjQuMDMyIDk4LjE0NTUgODIyLjY1NCAxMDAuMjEzQzgyMS4yNzYgMTAyLjI4IDgxOS4wNzEgMTAzLjU4OSA4MTYuMDQgMTA0LjE0QzgxMi40NTcgMTA0LjY5MSA4MDkuNDk0IDEwMy45MzMgODA3LjE1MSAxMDEuODY2QzgwNC44MDkgOTkuNjYxMyA4MDMuNzc1IDk2LjA3ODQgODA0LjA1MSA5MS4xMTc2QzgwNC4xODkgODYuODQ1NyA4MDIuOTQ4IDgzLjEyNSA4MDAuMzMgNzkuOTU1NkM3OTcuNzEyIDc2LjY0ODMgNzkzLjM3MSA3NC45OTQ3IDc4Ny4zMDggNzQuOTk0N0M3ODIuMDcxIDc0Ljk5NDcgNzc3Ljg2OCA3Ni4zNzI3IDc3NC42OTkgNzkuMTI4OEM3NzEuNjY3IDgxLjc0NyA3NzAuMTUxIDg1LjQ2NzcgNzcwLjE1MSA5MC4yOTA3Qzc3MC4xNTEgOTQuODM4MiA3NzEuNTk4IDk4Ljc2NTYgNzc0LjQ5MiAxMDIuMDczQzc3Ny4zODYgMTA1LjM4IDc4MC45NjkgMTA4LjQxMiA3ODUuMjQxIDExMS4xNjhDNzg5LjUxMyAxMTMuNzg2IDc5NC4xOTggMTE2LjMzNSA3OTkuMjk3IDExOC44MTZDODA0LjM5NSAxMjEuMjk2IDgwOS4wODEgMTI0LjA1MiA4MTMuMzUyIDEyNy4wODRDODE3LjYyNCAxMjkuOTc4IDgyMS4yMDcgMTMzLjQyMyA4MjQuMTAxIDEzNy40MTlDODI2Ljk5NSAxNDEuMjc4IDgyOC40NDIgMTQ2LjAzMiA4MjguNDQyIDE1MS42ODJDODI4LjQ0MiAxNTYuMjI5IDgyNy4zMzkgMTYwLjQzMiA4MjUuMTM1IDE2NC4yOTFDODIzLjA2OCAxNjguMDExIDgyMC4xMDUgMTcxLjE4MSA4MTYuMjQ2IDE3My43OTlDODEyLjUyNiAxNzYuNDE3IDgwOC4wNDcgMTc4LjQ4NCA4MDIuODExIDE4MEM3OTcuNTc0IDE4MS4zNzggNzkxLjc4NiAxODIuMDY3IDc4NS40NDggMTgyLjA2N0M3NzQuNTYxIDE4Mi4wNjcgNzY1LjY3MyAxODAuMTM4IDc1OC43ODMgMTc2LjI3OUM3NTIuMDMgMTcyLjI4MyA3NDguMDM0IDE2Ni45NzggNzQ2Ljc5NCAxNjAuMzYzQzc0Ni4xMDUgMTU2LjY0MyA3NDYuNDQ5IDE1My42MTEgNzQ3LjgyOCAxNTEuMjY4Qzc0OS4zNDMgMTQ4LjkyNiA3NTEuNjg2IDE0Ny40NzkgNzU0Ljg1NSAxNDYuOTI3Qzc1OC40MzggMTQ2LjM3NiA3NjEuNDAxIDE0Ny4zNDEgNzYzLjc0NCAxNDkuODIxQzc2Ni4wODYgMTUyLjMwMiA3NjcuMTIgMTU1Ljk1NCA3NjYuODQ0IDE2MC43NzdDNzY2Ljk4MiAxNjUuMTg2IDc2OC40OTggMTY5LjE4MyA3NzEuMzkyIDE3Mi43NjVDNzc0LjQyMyAxNzYuMjEgNzc5LjA0IDE3Ny45MzMgNzg1LjI0MSAxNzcuOTMzQzc5MS41OCAxNzcuOTMzIDc5Ni40MDMgMTc2LjIxIDc5OS43MSAxNzIuNzY1QzgwMy4wMTcgMTY5LjE4MyA4MDQuNjcxIDE2NC45OCA4MDQuNjcxIDE2MC4xNTZDODA0LjY3MSAxNTUuODg1IDgwMy4yMjQgMTUyLjMwMiA4MDAuMzMgMTQ5LjQwOEM3OTcuNTc0IDE0Ni4zNzYgNzk0LjA2IDE0My42ODkgNzg5Ljc4OCAxNDEuMzQ2Qzc4NS42NTQgMTM4Ljg2NiA3ODEuMTA3IDEzNi41MjMgNzc2LjE0NiAxMzQuMzE5Qzc3MS4zMjMgMTMxLjk3NiA3NjYuNzc1IDEyOS4zNTggNzYyLjUwMyAxMjYuNDY0Qzc1OC4zNjkgMTIzLjU3IDc1NC44NTUgMTIwLjEyNSA3NTEuOTYyIDExNi4xMjlDNzQ5LjIwNiAxMTIuMTMyIDc0Ny44MjggMTA3LjI0IDc0Ny44MjggMTAxLjQ1M0M3NDcuODI4IDk2Ljc2NzQgNzQ4Ljc5MiA5Mi41NjQ1IDc1MC43MjEgODguODQzOEM3NTIuNzg4IDg0Ljk4NTQgNzU1LjYxMyA4MS43NDcgNzU5LjE5NiA3OS4xMjg0Qzc2Mi43NzkgNzYuMzcyNyA3NjcuMDUxIDc0LjMwNTcgNzcyLjAxMiA3Mi45Mjc3Qzc3Ny4xMSA3MS40MTE4IDc4Mi42MjMgNzAuNjUzOSA3ODguNTQ4IDcwLjY1MzlaIiBmaWxsPSIjRDZENkQ2Ii8+CjxwYXRoIGQ9Ik05MjMuMzkxIDEwMi4yOEg5NzYuOTI3VjQ0LjE5NTlDOTc2LjkyNyA0MS40Mzk5IDk3Ni4xNjkgMzkuMzAzOSA5NzQuNjUzIDM3Ljc4ODFDOTczLjI3NSAzNi4xMzQ1IDk3MS40MTUgMzUuMzA3NyA5NjkuMDcyIDM1LjMwNzdIOTY3LjYyNVYyOS45MzM0SDEwMTEuODZWMzUuMzA3N0gxMDEwLjQxQzEwMDguMDcgMzUuMzA3NyAxMDA2LjE0IDM2LjEzNDUgMTAwNC42MyAzNy43ODgxQzEwMDMuMjUgMzkuMzAzOSAxMDAyLjU2IDQxLjQzOTkgMTAwMi41NiA0NC4xOTU5VjE2NS43MzdDMTAwMi41NiAxNjguMzU2IDEwMDMuMjUgMTcwLjQ5MiAxMDA0LjYzIDE3Mi4xNDVDMTAwNi4xNCAxNzMuNzk5IDEwMDguMDcgMTc0LjYyNiAxMDEwLjQxIDE3NC42MjZIMTAxMS44NlYxODBIOTY3LjYyNVYxNzQuNjI2SDk2OS4wNzJDOTcxLjQxNSAxNzQuNjI2IDk3My4yNzUgMTczLjc5OSA5NzQuNjUzIDE3Mi4xNDVDOTc2LjE2OSAxNzAuNDkyIDk3Ni45MjcgMTY4LjM1NiA5NzYuOTI3IDE2NS43MzdWMTA3LjY1NEg5MjMuMzkxVjE2NS43MzdDOTIzLjM5MSAxNjguMzU2IDkyNC4xNDkgMTcwLjQ5MiA5MjUuNjY0IDE3Mi4xNDVDOTI3LjE4IDE3My43OTkgOTI5LjEwOSAxNzQuNjI2IDkzMS40NTIgMTc0LjYyNkg5MzIuNjkyVjE4MEg4ODguNDU4VjE3NC42MjZIODg5LjkwNUM4OTIuMjQ3IDE3NC42MjYgODk0LjEwOCAxNzMuNzk5IDg5NS40ODYgMTcyLjE0NUM4OTcuMDAyIDE3MC40OTIgODk3Ljc1OSAxNjguMzU2IDg5Ny43NTkgMTY1LjczN1Y0NC4xOTU5Qzg5Ny43NTkgNDEuNDM5OSA0OTcuMDAyIDM5LjMwMzkgODk1LjQ4NiAzNy43ODgxQzg5NC4xMDggMzYuMTM0NSA4OTIuMjQ3IDM1LjMwNzcgODg5LjkwNSAzNS4zMDc3SDg0OC40NThWMjkuOTMzNEg5MzIuNjkyVjM1LjMwNzdIOTMxLjQ1MkM5MjkuMTA5IDM1LjMwNzcgOTI3LjE4IDM2LjEzNDUgOTI1LjY2NCAzNy43ODgxQzkyNC4xNDkgMzkuMzAzOSA5MjMuMzkxIDQxLjQzOTkgOTIzLjM5MSA0NC4xOTU5VjEwMi4yOFpNMTEwNy4yIDEwMS42NTlDMTEwNy4yIDEwOC4yNzQgMTEwNS4yNyAxMTQuMTMxIDExMDEuNDEgMTE5LjIyOUMxMDk3LjU1IDEyNC4zMjggMTA5Mi41MiAxMjguNiAxMDg2LjMyIDEzMi4wNDVDMTA4MC4yNiAxMzUuNDkgMTA3My4zNyAxMzguMTA4IDEwNjUuNjUgMTM5LjlDMTA1OC4wNyAxNDEuNTUzIDEwNTAuNDkgMTQyLjM4IDEwNDIuOTEgMTQyLjM4QzEwNDUuMTIgMTUxLjA2MiAxMDQ4Ljc3IDE1Ny41MzggMTA1My44NyAxNjEuODFDMTA1OC45NyAxNjYuMDgyIDEwNjUuMDMgMTY4LjIxOCAxMDcyLjA2IDE2OC4yMThDMTA3NS42NCAxNjguMjE4IDEwNzkuMTUgMTY3LjY2NyAxMDgyLjYgMTY2LjU2NEMxMDg2LjA0IDE2NS4zMjQgMTA4OS4yMSAxNjMuMzk1IDEwOTIuMTEgMTYwLjc3N0MxMDk1IDE1OC4xNTggMTA5Ny41NSAxNTQuODUxIDEwOTkuNzYgMTUwLjg1NUMxMTAyLjEgMTQ2Ljg1OSAxMTAzLjc1IDE0Mi4wMzUgMTEwNC43MiAxMzYuMzg2TDExMDguMjMgMTM3LjgzM0MxMTA3LjQgMTQ0Ljk5OCAxMTA1LjYxIDE1MS4zMzcgMTEwMi44NiAxNTYuODQ5QzExMDAuMjQgMTYyLjM2MSAxMDk2LjkzIDE2Ni45NzggMTA5Mi45MyAxNzAuNjk4QzEwODguOTQgMTc0LjQxOSAxMDg0LjMyIDE3Ny4yNDQgMTA3OS4wOSAxNzkuMTczQzEwNzMuOTkgMTgxLjEwMiAxMDY4LjU0IDE4Mi4wNjcgMTA2Mi43NiAxODIuMDY3QzEwNTYuMjggMTgyLjA2NyAxMDUwLjE1IDE4MC44OTYgMTA0NC4zNiAxNzguNTUzQzEwMzguNTcgMTc2LjA3MyAxMDMzLjQ3IDE3Mi40OSAxMDI5LjA2IDE2Ny44MDVDMTAyNC42NSAxNjIuOTgxIDEwMjEuMTQgMTU3LjA1NiAxMDE4LjUyIDE1MC4wMjhDMTAxNS45IDE0MyAxMDE0LjU5IDEzNC45MzkgMTAxNC41OSAxMjUuODQ0QzEwMTQuNTkgMTE2Ljg4NyAxMDE1Ljc2IDEwOS4wMzIgMTAxOC4xMSAxMDIuMjhDMTAyMC41OSA5NS4zODk0IDEwMjQuMDMgODkuNjAxNyAxMDI4LjQ0IDg0LjkxNjVDMTAzMi44NSA4MC4yMzEyIDEwMzguMDkgNzYuNzE3MiAxMDQ0LjE1IDc0LjM3NDZDMTA1MC4zNSA3MS44OTQxIDEwNTcuMTcgNzAuNjUzOSAxMDY0LjYyIDcwLjY1MzlDMTA2OS44NSA3MC42NTM5IDEwNzUuMDIgNzEuMjc0IDEwODAuMTIgNzIuNTE0M0MxMDg1LjIyIDczLjc1NDUgMTA4OS43NiA3NS42ODM3IDEwOTMuNzYgNzguMzAyQzEwOTcuNzYgODAuNzgyNCAxMTAxIDgzLjk1MTggMTEwMy40OCA4Ny44MTAzQzExMDUuOTYgOTEuNjY4OCAxMTA3LjIgOTYuMjg1MSAxMTA3LjIgMTAxLjY1OVpNMTA0MS42NyAxMzguMDM5QzEwNDYuMjIgMTM3LjQ4OCAxMDUwLjkgMTM2LjM4NiAxMDU1LjczIDEzNC43MzJDMTA2MC41NSAxMzMuMDc4IDEwNjQuOTYgMTMwLjgwNSAxMDY4Ljk2IDEyNy45MTFDMTA3Mi45NSAxMjUuMDE3IDEwNzYuMTkgMTIxLjQzNCAxMDc4LjY3IDExNy4xNjJDMTA4MS4yOSAxMTIuNzUzIDEwODIuNiAxMDcuNjU0IDEwODIuNiAxMDEuODY2QzEwODIuNiA5My41OTggMTA4MC43NCA4Ny4yNTkxIDEwNzcuMDIgODIuODQ5NEMxMDczLjMgNzguMzAyIDEwNjguODkgNzYuMDI4MiAxMDYzLjc5IDc2LjAyODJDMTA2MC40OCA3Ni4wMjgyIDEwNTcuMzggNzYuOTIzOSAxMDU0LjQ5IDc4LjcxNTRDMTA1MS43MyA4MC41MDY4IDEwNDkuMjUgODMuMjYyOCAxMDQ3LjA1IDg2Ljk4MzVDMTA0NC44NCA5MC41NjY0IDEwNDMuMTIgOTUuMDQ0OSAxMDQxLjg4IDEwMC40MTlDMTA0MC42NCAxMDUuNzkzIDEwNDAuMDIgMTEyLjA2NCAxMDQwLjAyIDExOS4yMjlDMTA0MC4wMiAxMjIuODEyIDEwNDAuMTYgMTI2LjE4OCAxMDQwLjQzIDEyOS4zNThDMTA0MC43MSAxMzIuMzg5IDEwNDEuMTIgMTM1LjI4MyAxMDQxLjY3IDEzOC4wMzlaIiBmaWxsPSIjRDZENkQ2Ii8+CjxwYXRoIGQ9Ik0xMTgwLjAyIDEwMy4xMDZDMTE4MC4wMiA5OC4wMDc3IDExNzkuMzMgOTMuNzM1OCAxMTc3Ljk1IDkwLjI5MDdDMTE3Ni43MSA4Ni44NDU3IDExNzQuOTkgODQuMDg5NiAxMTcyLjc4IDgyLjAyMjZDMTE3MC41OCA3OS44MTc4IDExNjguMTcgNzguMzAyIDExNjUuNTUgNzcuNDc1MUMxMTYyLjkzIDc2LjUxMDUgMTE2MC4yNCA3Ni4wMjgyIDExNTcuNDkgNzYuMDI4MkMxMTUyLjI1IDc2LjAyODIgMTE0OC4wNSA3Ny42MTI5IDExNDQuODggODAuNzgyNEMxMTQxLjcxIDgzLjgxNCAxMTM5LjkyIDg4LjIyMzcgMTEzOS41IDk0LjAxMTRDMTE0MC4xOSAxMDAuMDc1IDExMzkuNDMgMTA0LjI3OCAxMTM3LjIzIDEwNi42MkMxMTM1LjAzIDEwOC45NjMgMTEzMi40MSAxMTAuMjAzIDExMjkuMzggMTEwLjM0MUMxMTI0Ljk3IDExMC40NzkgMTEyMS41OSAxMDguODk0IDExMTkuMjUgMTA1LjU4N0MxMTE3LjA0IDEwMi4xNDIgMTExNi42MyA5OC4wMDc3IDExMTguMDEgOTMuMTg0NkMxMTIwLjM1IDg1Ljg4MTEgMTEyNS4zOCA4MC4zMDAxIDExMzMuMSA3Ni40NDE2QzExNDAuOTUgNzIuNTgzMiAxMTUwLjczIDcwLjY1MzkgMTE2Mi40NSA3MC42NTM5QzExNjcuMjcgNzAuNjUzOSAxMTcyLjE2IDcxLjEzNjIgMTE3Ny4xMiA3Mi4xMDA5QzExODIuMDggNzMuMDY1NSAxMTg2LjU2IDc0LjkyNTggMTE5MC41NiA3Ny42ODE4QzExOTQuNjkgODAuMzAwMSAxMTk4LjA3IDgzLjg4MjkgMTIwMC42OSA4OC40MzA0QzEyMDMuMzEgOTIuOTc3OSAxMjA0LjYyIDk4LjkwMzQgMTIwNC42MiAxMDYuMjA3VjE2MC41N0MxMjA0LjYyIDE2OC41NjIgMTIwNi40OCAxNzIuNTU5IDEyMTAuMiAxNzIuNTU5QzEyMTEuNzEgMTcyLjU1OSAxMjEzLjM3IDE3MS43MzIgMTIxNS4xNiAxNzAuMDc4QzEyMTcuMDkgMTY4LjI4NyAxMjE4LjYgMTY1LjgwNiAxMjE5LjcgMTYyLjYzN0wxMjIzLjIyIDE2NC40OTdDMTIyMS4wMSAxNzAuMTQ3IDEyMTguMTIgMTc0LjQ4OCAxMjE0LjU0IDE3Ny41MkMxMjExLjA5IDE4MC41NTEgMTIwNi42MSAxODIuMDY3IDEyMDEuMSAxODIuMDY3QzExOTcuOTMgMTgyLjA2NyAxMTk1LjI0IDE4MS40NDcgMTE5My4wNCAxODAuMjA3QzExOTAuODQgMTc5LjEwNCAxMTg4Ljk3IDE3Ny42NTcgMTE4Ny40NiAxNzUuODY2QzExODYuMDggMTczLjkzNyAxMTg0LjkxIDE3MS44MDEgMTE4My45NSAxNjkuNDU4QzExODMuMTIgMTY3LjExNSAxMTgyLjM2IDE2NC44NDIgMTE4MS42NyAxNjIuNjM3QzExNzguMzYgMTY4LjQyNSAxMTczLjI3IDE3My4xMSAxMTY2LjM4IDE3Ni42OTNDMTExOS42MiAxODAuMjc2IDExNTIuMTEgMTgyLjA2NyAxMTQzLjg0IDE4Mi4wNjdDMTEzNC40NyAxODIuMDY3IDExMjcuMDMgMTc5LjcyNCAxMTIxLjUyIDE3NS4wMzlDMTExNi4xNSAxNzAuMzU0IDExMTMuNDYgMTYzLjgwOCAxMTEzLjQ2IDE1NS40MDJDMTExMy40NiAxNDkuNzUyIDExMTQuNjMgMTQ0Ljk5OCAxMTE2Ljk3IDE0MS4xNEMxMTE5LjQ1IDEzNy4xNDQgMTEyMi42MiAxMzMuNjk4IDExMjYuNDggMTMwLjgwNUMxMTMwLjQ4IDEyNy45MTEgMTEzNC44OSAxMjUuNDk5IDExMzkuNzEgMTIzLjU3QzExNDQuNjcgMTIxLjUwMyAxMTQ5LjYzIDExOS41NzQgMTE1NC41OSAxMTcuNzgyQzExNTkuNTUgMTE1Ljg1MyAxMTY0LjI0IDExMy45OTMgMTE2OC42NSAxMTIuMjAxQzExNzMuMiAxMTAuMjcyIDExNzYuOTkgMTA4LjA2NyAxMTgwLjAyIDEwNS41ODdWMTAzLjEwNlpNMTE4MC4wMiAxMTIuNjE1QzExNzYuNDMgMTE1LjM3MSAxMTcyLjIzIDExNy45ODkgMTE2Ny40MSAxMjAuNDY5QzExNjIuNzIgMTIyLjgxMiAxMTU4LjI0IDEyNS40MyAxMTUzLjk3IDEyOC4zMjRDMTE0OS44NCAxMzEuMDggMTE0Ni4yNiAxMzQuMzg3IDExNDMuMjIgMTM4LjI0NkMxMTQwLjMzIDE0Mi4xMDQgMTEzOC44OCAxNDYuODU5IDExMzguODggMTUyLjUwOEMxMTM4Ljg4IDE1OC40MzQgMTE0MC4yNiAxNjMuMjU3IDExNDMuMDIgMTY2Ljk3OEMxMTQ1Ljc3IDE3MC42OTggMTE0OS43IDE3Mi41NTkgMTE1NC44IDE3Mi41NTlDMTE1Ny40MiAxNzIuNTU5IDExNjAuMDQgMTcyLjA3NiAxMTYyLjY1IDE3MS4xMTJDMTE2NS40MSAxNzAuMTQ3IDExNjcuOTYgMTY4Ljc2OSAxMTcwLjMgMTY2Ljk3OEMxMTcyLjY1IDE2NS4xODYgMTE3NC42NCAxNjMuMDUgMTE3Ni4zIDE2MC41N0MxMTc4LjA5IDE1Ny45NTIgMTE3OS4zMyAxNTQuOTg5IDExODAuMDIgMTUxLjY4MlYxMTIuNjE1Wk0xMjIxLjk4IDE3NC42MjZIMTIyMy4yMkMxMjI1LjU2IDE3NC42MjYgMTIyNy40OSAxNzMuNzk5IDEyMjkuMDEgMTcyLjE0NUMxMjMwLjUyIDE3MC40OTIgMTIzMS4yOCAxNjguMzU2IDEyMzEuMjggMTY1LjczN1Y1MC42MDM3QzEyMzEuMjggNDcuNDM0MiAxMjMwLjczIDQ1LjE2MDUgMTIyOS42MyA0My43ODI1QzEyMjguNTMgNDIuNDA0NSAxMjI2LjM5IDQxLjcxNTUgMTIyMy4yMiA0MS43MTU1SDEyMjEuOThWMzYuMzQxMkMxMjI3Ljc3IDM2LjA2NTYgMTIzMy4zNSAzNS41ODMzIDEyMzguNzIgMzQuODk0M0MxMjQ0LjEgMzQuMDY3NCAxMjQ5LjgyIDMyLjQxMzggMTI1NS44OCAyOS45MzM0VjE2NS43MzdDMTI1NS44OCAxNjguMzU2IDEyNTYuNTcgMTcwLjQ5MiAxMjU3Ljk1IDE3Mi4xNDVDMTI1OS40NiAxNzMuNzk5IDEyNjEuMzkgMTc0LjYyNiAxMjYzLjczIDE3NC42MjZIMTI2NS4xOFYxODBIMTIyMS45OFYxNzQuNjI2Wk0xMjY1LjU0IDcyLjcyMUMxMjcwLjM2IDcyLjcyMSAxMjc0LjU2IDcxLjg5NDEgMTI3OC4xNSA3MC4yNDA1QzEyODEuODcgNjguNTg2OSAxMjg1LjEgNjYuMzEzMiAxMjg3Ljg2IDYzLjQxOTNDMTI5MC42MiA2MC4zODc3IDEyOTIuOTYgNTYuODczNyAxMjk0Ljg5IDUyLjg3NzRDMTI5Ni44MiA0OC43NDM0IDEyOTguNCA0NC4zMzM3IDEyOTkuNjQgMzkuNjQ4NEgxMzA1LjAyVjcyLjcyMUgxMzMxLjA2Vjc4LjA5NTJIMTMwNS4wMlYxNTEuNjgyQzEzMDUuMDIgMTU4LjE1OCAxMzA2LjEyIDE2My4yNTcgMTMwOC4zMiAxNjYuOTc4QzEzMTAuNjcgMTcwLjY5OCAxMzEzLjc3IDE3Mi41NTkgMTMxNy42MyAxNzIuNTU5QzEzMTkuNTUgMTcyLjU1OSAxMzIxLjkgMTcxLjkzOSAxMzI0LjY1IDE3MC42OThDMTMyNy41NSAxNjkuMzIgMTMyOS45NiAxNjYuNjMzIDEzMzEuODkgMTYyLjYzN0wxMzM1LjQgMTY0LjQ5N0MxMzMzLjIgMTcwLjE0NyAxMzI5LjgyIDE3NC40ODggMTMyNS4yNyAxNzcuNTJDMTMyMC43MyAxODAuNTUxIDEzMTUuMTUgMTgyLjA2NyAxMzA4LjUzIDE4Mi4wNjdDMTMwNS4zNiAxODIuMDY3IDEzMDIuMDUgMTgxLjUxNiAxMjk4LjYxIDE4MC40MTNDMTI5NS4zIDE3OS40NDkgMTI5Mi4yNyAxNzcuNzk1IDEyODkuNTEgMTc1LjQ1M0MxMjg2LjkgMTcyLjk3MiAxMjg0LjY5IDE2OS43MzQgMTI4Mi45IDE2NS43MzdDMTI4MS4yNSAxNjEuNzQxIDEyODAuNDIgMTU2LjcxMSAxMjgwLjQyIDE1MC42NDhWNzguMDk1MkgxMjYyLjAyVjcyLjcyMUgxMjY1LjU0Wk0xMzM0Ljc0IDE3NC42MjZIMTMzNS45OEMxMzM4LjMyIDE3NC42MjYgMTM0MC4yNSAxNzMuNzk5IDEzNDEuNzcgMTcyLjE0NUMxMzQzLjI4IDE3MC40OTIgMTM0NC4wNCAxNjguMzU2IDEzNDQuMDQgMTY1LjczN1Y1MC42MDM3QzEzNDQuMDQgNDcuNDM0MiAxMzQzLjQ5IDQ1LjE2MDUgMTM0Mi4zOSA0My43ODI1QzEzNDEuMjggNDIuNDA0NSAxMzM5LjE1IDQxLjcxNTUgMTMzNS45OCA0MS43MTU1SDEzMzQuNzRWMzYuMzQxMkMxMzQwLjUzIDM2LjA2NTYgMTM0Ni4xMSAzNS41ODMzIDEzNTEuNDggMzQuODk0M0MxMzU2Ljg2IDM0LjA2NzQgMTM2Mi41NyAzMi40MTM4IDEzNjguNjQgMjkuOTMzNFY5NS4yNTE2QzEzNzAuMTUgOTEuOTQ0NCAxMzcyLjE1IDg4Ljg0MzggMTM3NC42MyA4NS45NUMxMzc3LjExIDgyLjkxODMgMTM3OS45NCA4MC4zMDAxIDEzODMuMTEgNzguMDk1MkMxMzg2LjQxIDc1Ljc1MjYgMTM5MC4wNyA3My45NjEyIDEzOTQuMDYgNzIuNzIxQzEzOTguMDYgNzEuMzQyOSAxNDAyLjMzIDcwLjY1MzkgMTQwNi44OCA3MC42NTM5QzE0MTEuNyA3MC42NTM5IDE0MTYuMTggNzEuNDExOCAxNDIwLjMxIDcyLjkyNzdDMTQyNC41OSA3NC4zMDU3IDE0MjguMzEgNzYuNTc5NCAxNDMxLjQ4IDc5Ljc0ODlDMTQzNC42NCA4Mi43ODA1IDE0MzcuMTMgODYuNzA3OSAxNDM4LjkyIDkxLjUzMUMxNDQwLjg1IDk2LjM1NCAxNDQxLjgxIDEwMi4yMTEgMTQ0MS44MSAxMDkuMTAxVjE2NS43MzdDMTQ0MS44MSAxNjguMzU2IDE0NDIuNSAxNzAuNDkyIDE0NDMuODggMTcyLjE0NUMxNDQ1LjM5IDE3My43OTkgMTQ0Ny4zMiAxNzQuNjI2IDE0NDkuNjcgMTc0LjYyNkgxNDUxLjExVjE4MEgxNDA3LjkxVjE3NC42MjZIMTQwOS4zNkMxNDExLjcgMTc0LjYyNiAxNDEzLjU2IDE3My43OTkgMTQxNC45NCAxNzIuMTQ1QzE0MTYuNDYgMTcwLjQ5MiAxNDE3LjIxIDE2OC4zNTYgMTQxNy4yMSAxNjUuNzM3VjExMC4zNDFDMTQxNy4yMSAxMDAuMTQ0IDE0MTUuMjggOTIuODQwMSAxNDExLjQzIDg4LjQzMDRDMTQwNy41NyA4NC4wMjA3IDE0MDIuNjEgODEuODE1OSAxMzk2LjU0IDgxLjgxNTlDMTM5Mi4xMyA4MS44MTU5IDEzODguMjEgODIuNzgwNSAxMzg0Ljc2IDg0LjcwOThDMTM4MS40NSA4Ni41MDEyIDEzNzguNTYgODguOTEyNyAxMzc2LjA4IDkxLjk0NDRDMTM3My43NCA5NC45NzYgMTM3MS45NCA5OC4zNTIyIDEzNzAuNyAxMDIuMDczQzEzNjkuNDYgMTA1LjY1NiAxMzY4Ljc4IDEwOS4zMDcgMTM2OC42NCAxMTMuMDI4VjE2NS43MzdDMTM2OC42NCAxNjguMzU2IDEzNjkuMzMgMTcwLjQ5MiAxMzcwLjcgMTcyLjE0NUMxMzcyLjIyIDE3My43OTkgMTM3NC4xNSAxNzQuNjI2IDEzNzYuNDkgMTc0LjYyNkgxMzc3Ljk0VjE4MEgxMzM0Ljc0VjE3NC42MjZaIiBmaWxsPSIjRDZENkQ2Ii8+CjxwYXRoIGQ9Ik0yMDYuNjk1IDk5LjE2NzNDMTk4LjU0IDk5LjE2NzMgMTkxLjI0OCAxMDIuODIyIDE4Ni4zNDUgMTA4LjYyTDE4MC45NzggMTE0LjAyQzE3OS4xNzggMTE1LjgzMSAxNzcuMDY0IDExNy4zIDE3NC43MzkgMTE4LjM1N0wxNjAuNDU3IDEyNC44NDZDMTU5Ljg3NiAxMjUuMTEgMTU5Ljg2NSAxMjUuOTMyIDE2MC40NDAgMTI2LjIxMUwxNzUuMDMzIDEzMy4yODlDMTc3LjE2NiAxMzQuMzI0IDE3OS4xMDkgMTM1LjcxMSAxODAuNzgyIDEzNy4zOTJMMTg2LjMyNCAxNDIuOTYxQzE5MS4yMjcgMTQ4Ljc3MyAxOTguNTI4IDE1Mi40MzkgMjA2LjY5NSAxNTIuNDM5QzIyMS40MDYgMTUyLjQzOSAyMzMuMzMxIDE0MC41MTQgMjMzLjMzMSAxMjUuODAzQzIzMy4zMzEgMTExLjA5MyAyMjEuNDA2IDk5LjE2NzMgMjA2LjY5NSA5OS4xNjczWk0yMDYuNjk1IDc5LjQ5NzhDMjMyLjI2OSA3OS40OTc4IDI1MyAxMDAuMjI5IDI1MyAxMjUuODAzQzI1MyAxNTEuMzc3IDIzMi4yNjkgMTcyLjEwOCAyMDYuNjk1IDE3Mi4xMDhDMTkzLjI0OCAxNzIuMTA4IDE4MS4xMzYgMTY2LjM2NCAxNzIuNjkgMTU3LjIyOUMxNzEuOSAxNTYuMzc0IDE3MS4yMjQgMTU1LjQyMSAxNzAuNjIyIDE1NC40MjRMMTY1LjE2NyAxNDUuMzg3QzE2My4yNzEgMTQyLjI0NyAxNjAuNTg5IDEzOS42NTQgMTU3LjM4NiAxMzcuODY2TDE0MS42MDQgMTI5LjA1NkMxMzguNTc2IDEyNy4zNjUgMTM4LjQ5OCAxMjMuMDM2IDE0MS40NjMgMTIxLjIzOUwxNTguNTc3IDExMC44NjJDMTYxLjAxNiAxMDkuMzgzIDE2My4xMyAxMDcuNDI1IDE2NC43OTIgMTA1LjEwNkwxNzEuNjE2IDk1LjU4MDlDMTgwLjA5MiA4NS43NTA0IDE5Mi42NjYgNzkuNDk3OCAyMDYuNjk1IDc5LjQ5NzhaIiBmaWxsPSIjM0NDQkQ5Ii8+CjxwYXRoIGQ9Ik0xNTIuNDM5IDIwNi42OTVDMTUyLjQzOSAxOTguNTQgMTQ4Ljc4NCAxOTEuMjQ4IDE0Mi45ODYgMTg2LjM0NUwxMzcuNTg2IDE4MC45NzhDMTM1Ljc3NSAxNzkuMTc4IDEzNC4zMDYgMTc3LjA2NCAxMzMuMjUgMTc0LjczOUwxMjYuNzYgMTYwLjQ1N0MxMjYuNDk2IDE1OS44NzYgMTI1LjY3NCAxNTkuODY1IDEyNS4zOTYgMTYwLjQ0TDExOC4zMTcgMTc1LjAzM0MxMTcuMjgyIDE3Ny4xNjYgMTE1Ljg5NSAxNzkuMTA5IDExNC4yMTUgMTgwLjc4MkwxMDguNjQ1IDE4Ni4zMjRDMTAyLjgzMyAxOTEuMjI3IDk5LjE2NzYgMTk4LjUyOCA5OS4xNjc1IDIwNi42OTVDOTkuMTY3NSAyMjEuNDA2IDExMS4wOTMgMjMzLjMzMSAxMjUuODAzIDIzMy4zMzFDMTQwLjUxNCAyMzMuMzMxIDE1Mi40MzkgMjIxLjQwNiAxNTIuNDM5IDIwNi42OTVaTTE3Mi4xMDkgMjA2LjY5NUMxNzIuMTA5IDIzMi4yNjkgMTUxLjM3NyAyNTMgMTI1LjgwMyAyNTNDMTAwLjIzIDI1MyA3OS40OTggMjMyLjI2OSA3OS40OTggMjA2LjY5NUM3OS40OTggMTkzLjI0OCA4NS4yNDI2IDE4MS4xMzYgOTQuMzc3MiAxNzIuNjlDOTUuMjMyNSAxNzEuOSA5Ni4xODU2IDE3MS4yMjQgOTcuMTgyNyAxNzAuNjIyTDEwNi4yMTkgMTY1LjE2N0MxMDkuMzYgMTYzLjI3MSAxMTEuOTUyIDE2MC41ODkgMTEzLjc0IDE1Ny4zODZMMTIyLjU1MSAxNDEuNjA0QzEyNC4yNDEgMTM4LjU3NiAxMjguNTcgMTM4LjQ5OCAxMzAuMzY4IDE0MS40NjNMMTQwLjc0NSAxNTguNTc3QzE0Mi4yMjQgMTYxLjAxNiAxNDQuMTgyIDE2My4xMyAxNDYuNSAxNjQuNzkyTDE1Ni4wMjYgMTcxLjYxNkMxNjUuODU2IDE4MC4wOTIgMTcyLjEwOSAxOTIuNjY2IDE3Mi4xMDkgMjA2LjY5NVoiIGZpbGw9IiMzQ0NCRDkiLz4KPHBhdGggZD0iTTQ2LjMwNTQgOTkuMTY3M0M1NC40NjA2IDk5LjE2NzMgNjEuNzUyOCAxMDIuODIyIDY2LjY1NTIgMTA4LjYyTDcyLjAyMjYgMTE0LjAyQzczLjgyMjggMTE1LjgzMSA3NS45MzY1IDExNy4zIDc4LjI2MTMgMTE4LjM1N0w5Mi41NDM1IDEyNC44NDZDOTMuMTI0OCAxMjUuMTEgOTMuMTM1MSAxMjUuOTMyIDkyLjU2MDcgMTI2LjIxMUw3Ny45Njc5IDEzMy4yODlDNzUuODM0NyAxMzQuMzI0IDczLjg5MTEgMTM1LjcxMSA3Mi4yMTg2IDEzNy4zOTJMNjYuNjc2MSAxNDIuOTYxQzYxLjc3MzcgMTQ4Ljc3MyA1NC40NzI0IDE1Mi40MzkgNDYuMzA1NCAxNTIuNDM5QzMxLjU5NDkgMTUyLjQzOSAxOS42Njk2IDE0MC41MTQgMTkuNjY5NiAxMjUuODAzQzE5LjY2OTYgMTExLjA5MyAzMS41OTQ5IDk5LjE2NzMgNDYuMzA1NCA5OS4xNjczWk00Ni4zMDU0IDc5LjQ5NzhDMjAuNzMxNyA3OS40OTc4IDAuMDAwMjA0MTk3IDEwMC4yMjkgMC4wMDAyMDc1NTEgMTI1LjgwM0MwLjAwMDIxMDkwNCAxNTEuMzc3IDIwLjczMTcgMTcyLjEwOCA0Ni4zMDU0IDE3Mi4xMDhDNTkuNzUyOSAxNzIuMTA4IDcxLjg2NDEgMTY2LjM2NCA4MC4zMTAxIDE1Ny4yMjlDODEuMTAwOCAxNTYuMzc0IDgxLjc3NjQgMTU1LjQyMSA4Mi4zNzg0IDE1NC40MjRMODcuODMzNSAxNDUuMzg3Qzg5LjcyOTYgMTQyLjI0NyA5Mi40MTE1IDEzOS42NTQgOTUuNjE0OSAxMzcuODY2TDExMS4zOTcgMTI5LjA1NkMxMTQuNDI1IDEyNy4zNjUgMTE0LjUwMiAxMjMuMDM2IDExMS41MzcgMTIxLjIzOUw5NC40MjMzIDExMC44NjJDOTEuOTg0MyAxMDkuMzgzIDg5Ljg3MDMgMTA3LjQyNSA4OC4yMDkgMTA1LjEwNkw4MS4zODQyIDk1LjU4MDlDNzIuOTA4NCA4NS43NTA0IDYwLjMzNDQgNzkuNDk3OCA0Ni4zMDU0IDc5LjQ5NzhaIiBmaWxsPSIjM0NDQkQ5Ii8+CjxwYXRoIGQ9Ik0xNTIuNDM5IDQ2LjMwNTRDMTUyLjQzOSA1NC40NjA2IDE0OC43ODQgNjEuNzUyOCAxNDIuOTg2IDY2LjY1NTJMMTM3LjU4NiA3Mi4wMjI2QzEzNS43NzUgNzMuODIyOCAxMzQuMzA2IDc1LjkzNjUgMTMzLjI1IDc4LjI2MTNMMTI2Ljc2IDkyLjU0MzZDMTI2LjQ5NiA5My4xMjQ4IDEyNS42NzQgOTMuMTM1MSAxMjUuMzk2IDkyLjU2MDdMMTE4LjMxNyA3Ny45Njc5QzExNy4yODIgNzUuODM0NyAxMTUuODk1IDczLjg5MTEgMTE0LjIxNSA3Mi4yMTg2TDEwOC42NDUgNjYuNjc2MUMxMDIuODMzIDYxLjc3MzcgOTkuMTY3NiA1NC40NzI0IDk5LjE2NzYgNDYuMzA1NEM5OS4xNjc2IDMxLjU5NDkgMTExLjA5MyAxOS42Njk2IDEyNS44MDMgMTkuNjY5NkMxNDAuNTE0IDE5LjY2OTYgMTUyLjQzOSAzMS41OTQ5IDE1Mi40MzkgNDYuMzA1NFpNMTcyLjEwOSA0Ni4zMDU0QzE3Mi4xMDkgMjAuNzMxNyAxNTEuMzc3IDAuMDAwMjA3MzM5IDEyNS44MDMgMC4wMDAyMDk1NzVDMTAwLjIzIDAuMDAwMjExODExIDc5LjQ5OCAyMC43MzE3IDc5LjQ5OCA0Ni4zMDU0Qzc5LjQ5OCA1OS43NTI5IDg1LjI0MjYgNzEuODY0MSA5NC4zNzcyIDgwLjMxMDFDOTUuMjMyNSA4MS4xMDA4IDk2LjE4NTYgODEuNzc2NCA5Ny4xODI4IDgyLjM3ODRMMTA2LjIxOSA4Ny44MzM1QzEwOS4zNiA4OS43Mjk2IDExMS45NTIgOTIuNDExNSAxMTMuNzQgOTUuNjE0OUwxMjIuNTUxIDExMS4zOTdDMTI0LjI0MSAxMTQuNDI1IDEyOC41NyAxMTQuNTAyIDEzMC4zNjggMTExLjUzN0wxNDAuNzQ1IDk0LjQyMzNDMTQyLjIyNCA5MS45ODQzIDE0NC4xODIgODkuODcwMyAxNDYuNSA4OC4yMDlMMTU2LjAyNiA4MS4zODQyQzE2NS44NTYgNzIuOTA4NCAxNzIuMTA5IDYwLjMzNDQgMTcyLjEwOSA0Ni4zMDU0WiIgZmlsbD0iIzNDQ0JEOSIvPgo8L3N2Zz4K" alt="Ludus Health" style="height: 36px; opacity: 0.7;">
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">&#9670; Proposta Comercial + Diagnostico Estrategico</div>
+    <h1 class="serif">A ciencia de voces merece uma estrategia a altura da sua <em>autoridade clinica</em></h1>
+    <p class="hero-sub">Diagnostico de marca, analise de mercado e proposta de parceria estrategica pela Ludus Health para Dra. Maira Soliani e Dr. Andre Del Negro.</p>
+    <div class="hero-metrics">
+        <div class="hero-metric">
+            <div class="val">212K+</div>
+            <div class="lbl">Seguidores (Maira)</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">3.000+</div>
+            <div class="lbl">Alunos treinados</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">20+</div>
+            <div class="lbl">Anos de experiencia (Andre)</div>
+        </div>
+        <div class="hero-metric">
+            <div class="val">Best Seller</div>
+            <div class="lbl">A Ciencia do Desconforto</div>
+        </div>
+    </div>
+</section>
+
+<!-- PERFIS -->
+<section class="section section-alt glow-wrap glow-tl">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Diagnostico de Perfil</div>
+            <h2 class="section-title serif">Quem sao Maira e Andre hoje</h2>
+            <p class="section-desc">Analise detalhada do posicionamento atual baseada em presenca digital, credenciais e percepcao de marca.</p>
+        </div>
+
+        <div class="profiles">
+            <!-- MAIRA -->
+            <div class="card">
+                <div class="profile-top">
+                    <div class="profile-avatar avatar-maira">MS</div>
+                    <div class="profile-info">
+                        <h3>Dra. Maira Soliani</h3>
+                        <div class="handle">@dra.mairasoliani</div>
+                        <div class="verified"><span class="verified-dot">&#10003;</span> Conta verificada</div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">212K</div>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1.880</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1.070</div>
+                        <div class="stat-label">Seguindo</div>
+                    </div>
+                </div>
+
+                <div class="profile-bio">
+                    "Medica PhD" &bull; CRM/SP 141.456 &bull; Medicina Funcional (IFM) &bull; Best Seller "A Ciencia do Desconforto" &bull; Criadora do Metodo Mitoflex &bull; <strong>Especialista em Jejum Intermitente e Saude Metabolica</strong>
+                </div>
+
+                <div class="profile-creds">
+                    <strong>Credenciais:</strong> Medica formada pela UNICAMP. Anestesiologista. Doutorado em Ciencias da Cirurgia (UNICAMP). Certificacao internacional em Medicina Funcional pelo IFM (Londres). Estagio com Dr. Jason Fung em Toronto. Autora do Best Seller "A Ciencia do Desconforto" (Ed. Gente, 2025). Criadora dos cursos "Meu Jejum" e "DSQA" com 3.000+ alunos.
+                </div>
+
+                <div class="score-item">
+                    <div class="score-label"><span>Clareza de posicionamento</span><span>70%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:70%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Autoridade percebida</span><span>80%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:80%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Consistencia visual</span><span>45%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:45%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Funil de conversao</span><span>50%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:50%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Diferenciacao competitiva</span><span>60%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:60%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Qualidade de conteudo</span><span>65%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:65%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Engajamento da audiencia</span><span>50%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:50%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Presenca multiplataforma</span><span>55%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:55%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Estrategia comercial</span><span>45%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:45%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Potencial de escala</span><span>90%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:90%"></div></div>
+                </div>
+            </div>
+
+            <!-- ANDRE -->
+            <div class="card">
+                <div class="profile-top">
+                    <div class="profile-avatar avatar-andre">AD</div>
+                    <div class="profile-info">
+                        <h3>Dr. Andre Del Negro</h3>
+                        <div class="handle">@dr.andredelnegro</div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">766</div>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">107</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">56</div>
+                        <div class="stat-label">Seguindo</div>
+                    </div>
+                </div>
+
+                <div class="profile-bio">
+                    "Cirurgia de Cabeca e Pescoco | Oncologia Cutanea" &bull; CRM/SP 97.104 &bull; RQE 42.791 &bull; <strong>Professor Doutor UNICAMP + Memorial Sloan Kettering (NYC)</strong>
+                </div>
+
+                <div class="profile-creds">
+                    <strong>Credenciais:</strong> Medico formado pela UNICAMP. Residencia em Cirurgia Geral e Cirurgia de Cabeca e Pescoco (UNICAMP). Doutorado em Ciencias da Cirurgia (UNICAMP, 2011). Observership no Memorial Sloan Kettering Cancer Center (NYC, 2004) com Dr. Jatin Shah. Professor Assistente Doutor na UNICAMP. Membro da SBCCP, CBC e Grupo Brasileiro de Melanoma. 20+ anos de experiencia.
+                </div>
+
+                <div class="score-item">
+                    <div class="score-label"><span>Clareza de posicionamento</span><span>40%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:40%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Autoridade percebida</span><span>75%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:75%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Consistencia visual</span><span>20%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:20%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Funil de conversao</span><span>10%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:10%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Diferenciacao competitiva</span><span>65%</span></div>
+                    <div class="score-bar"><div class="score-fill score-mid" style="width:65%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Qualidade de conteudo</span><span>30%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:30%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Engajamento da audiencia</span><span>15%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:15%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Presenca multiplataforma</span><span>15%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:15%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Estrategia comercial</span><span>20%</span></div>
+                    <div class="score-bar"><div class="score-fill score-low" style="width:20%"></div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label"><span>Potencial de escala</span><span>75%</span></div>
+                    <div class="score-bar"><div class="score-fill score-high" style="width:75%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="book-highlight">
+            <div class="book-icon">&#128214;</div>
+            <div>
+                <h4>"A Ciencia do Desconforto" &mdash; Best Seller (Ed. Gente, 2025)</h4>
+                <p>Maira apresenta o Metodo Mitoflex: uma abordagem pratica para fortalecer o metabolismo atraves de desconforto controlado. O livro ja e um ativo de marca poderoso, mas <strong>nao esta sendo usado como lead magnet, porta de entrada para funil de vendas ou destaque estrategico nos perfis</strong>. Com a estrategia certa, esse livro pode se tornar o motor de aquisicao de pacientes e alunos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MERCADO -->
+<section class="section glow-wrap glow-tr">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Contexto de Mercado</div>
+            <h2 class="section-title serif">Longevidade e Medicina Funcional:<br>o mercado esta explodindo</h2>
+            <p class="section-desc">O setor de saude preventiva, longevidade e medicina funcional vive um momento sem precedentes. Quem se posicionar agora, lidera.</p>
+        </div>
+
+        <div class="market-grid">
+            <div class="card market-card">
+                <div class="market-number">US$219B</div>
+                <div class="market-label">Mercado global de suplementos projetado para 2034 (CAGR 9,1%)</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">+9,1%</div>
+                <div class="market-label">Crescimento anual do mercado de saude funcional e suplementos</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">R$10B+</div>
+                <div class="market-label">Mercado de produtos nutricionais no Brasil em 2025</div>
+            </div>
+            <div class="card market-card">
+                <div class="market-number">70%</div>
+                <div class="market-label">Dos brasileiros ja buscaram terapias integrativas e preventivas</div>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <div style="text-align:center; margin-bottom:24px; margin-top:56px;">
+                <h3 class="section-title" style="font-size:1.4rem;">Benchmarks competitivos</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Profissional</th>
+                        <th>Seguidores</th>
+                        <th>Diferencial</th>
+                        <th>O que Maira/Andre podem aprender</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Barakat</strong></td>
+                        <td>1,6M+</td>
+                        <td>Alimentacao, intestino, longevidade</td>
+                        <td>Nicho claro + linguagem acessivel = escala massiva</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Victor Sorrentino</strong></td>
+                        <td>3M+</td>
+                        <td>Longevidade, ciencia dos alimentos</td>
+                        <td>Ecossistema de produtos + livro como porta de entrada</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Rodrigo Polesso</strong></td>
+                        <td>2M+</td>
+                        <td>Low carb, saude metabolica</td>
+                        <td>Cursos online como principal revenue stream</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#fff;">Dr. Fernando Lemos</strong></td>
+                        <td>500K+</td>
+                        <td>Low carb, medicina funcional</td>
+                        <td>Consistencia editorial + frequencia de conteudo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- RUIDOS -->
+<section class="section section-alt glow-wrap glow-bl">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Diagnostico Estrategico</div>
+            <h2 class="section-title serif">Ruidos identificados e oportunidades</h2>
+            <p class="section-desc">Os pontos que estao limitando o crescimento e as alavancas prontas para serem ativadas.</p>
+        </div>
+
+        <div class="noise-grid">
+            <div class="card noise-card">
+                <h3><span class="badge badge-critical">Critico</span> Andre: presenca digital quase inexistente</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>766 seguidores e 107 posts</strong> para um cirurgiao com 20+ anos, PhD UNICAMP e Memorial Sloan Kettering. O nivel de credencial e desproporcional a presenca online.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Conteudo 100% clinico/academico</strong> &mdash; posts sobre melanoma subungueal, imunobiologicos e conferencias. Linguagem tecnica que nao conecta com o publico geral.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-critical">Critico</span> Funil de vendas inexistente (Andre)</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Apenas Linktree basico</strong> &mdash; sem landing page, sem captura de leads, sem automacao. Dependencia total de convenio para aquisicao de pacientes.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-negative">!</div>
+                    <div><strong>Zero trafego pago ativo</strong> &mdash; nao ha campanhas convertendo audiencia em consultas particulares. Todo potencial de receita privada esta desperdicado.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-moderate">Moderado</span> Maira: funil fragmentado</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Linktree como hub principal</strong> &mdash; funciona, mas nao e uma landing page profissional com captura de dados e remarketing.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Cursos e livro nao conectados</strong> &mdash; "Meu Jejum", "DSQA" e "A Ciencia do Desconforto" sao ativos separados que poderiam formar um ecossistema integrado de aquisicao.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-moderate">Moderado</span> Transicao para longevidade nao posicionada</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Maira quer entrar em longevidade</strong>, mas o posicionamento atual e 100% jejum intermitente. A transicao precisa ser estrategica para nao perder a audiencia construida.</div>
+                </div>
+                <div class="diag-item">
+                    <div class="diag-icon diag-warning">~</div>
+                    <div><strong>Jejum pode ser um pilar de longevidade</strong> &mdash; a narrativa nao precisa mudar, precisa expandir. De "especialista em jejum" para "a medica que usa a ciencia do desconforto para uma vida longa e saudavel".</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-opportunity">Oportunidade</span> Casal medico como marca poderosa</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-positive">+</div>
+                    <div><strong>Casal de doutores pela UNICAMP, ambos PhD, clinica compartilhada.</strong> Ela: preventiva e longevidade. Ele: cirurgica e oncologica. Essa complementaridade e rarissima no mercado e cria uma narrativa unica de cuidado completo.</div>
+                </div>
+            </div>
+
+            <div class="card noise-card">
+                <h3><span class="badge badge-opportunity">Oportunidade</span> Andre: credenciais de ouro subaproveitadas</h3>
+                <div class="diag-item">
+                    <div class="diag-icon diag-positive">+</div>
+                    <div><strong>Memorial Sloan Kettering + UNICAMP + 20 anos</strong> &mdash; sao credenciais que pouquissimos cirurgioes no Brasil tem. Com posicionamento correto, Andre pode sair do convenio e construir uma pratica premium.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pos-map">
+            <div class="pos-box pos-current">
+                <h4>&#9679; Posicionamento Atual</h4>
+                <p>
+                    <strong style="color:#fff;">Maira:</strong> "A medica do jejum intermitente" &mdash; forte, mas limitante. Nao captura o potencial de longevidade e medicina funcional.<br><br>
+                    <strong style="color:#fff;">Andre:</strong> "Cirurgiao de cabeca e pescoco que atende por convenio" &mdash; invisivel no digital, commoditizado pela dependencia de planos.<br><br>
+                    <strong style="color:#fff;">Clinica:</strong> Sem marca unificada visivel. Dois profissionais excepcionais operando como entidades separadas.
+                </p>
+            </div>
+            <div class="pos-box pos-ideal">
+                <h4>&#9670; Posicionamento Proposto</h4>
+                <p>
+                    <strong style="color:#fff;">Maira:</strong> "A cientista do desconforto: a medica PhD que transforma jejum, metabolismo e disciplina em longevidade real" &mdash; expande sem abandonar.<br><br>
+                    <strong style="color:#fff;">Andre:</strong> "O cirurgiao de elite que treinou no Memorial Sloan Kettering: referencia em oncologia cutanea e cabeca/pescoco" &mdash; credencial como marca.<br><br>
+                    <strong style="color:#fff;">Clinica:</strong> "O espaco onde a ciencia da UNICAMP e a medicina de ponta se encontram para cuidar de voce por completo" &mdash; narrativa conjunta.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROPOSTA -->
+<section class="section glow-wrap glow-tr">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">O que a Ludus Health vai entregar</div>
+            <h2 class="section-title serif">3 pilares para transformar<br>posicionamento em faturamento</h2>
+        </div>
+
+        <div class="pillars">
+            <div class="card pillar-card">
+                <div class="pillar-number">01</div>
+                <div class="pillar-icon">&#9883;</div>
+                <h3>Atracao &amp; Posicionamento</h3>
+                <ul>
+                    <li>Redesign de posicionamento pessoal (Maira + Andre)</li>
+                    <li>Formatacao estrategica do Instagram (bio, destaques, grid)</li>
+                    <li>Calendario editorial mensal com pilares de conteudo</li>
+                    <li>Copywriting para posts e stories</li>
+                    <li>Design de criativos (carrosseis, cards, capas)</li>
+                    <li>Edicao de videos (eles capturam, nos editamos)</li>
+                    <li>Funil de vendas com landing page profissional</li>
+                    <li>Copy e roteiro de anuncios</li>
+                    <li>Gestao de trafego pago (Meta + Google Ads)</li>
+                </ul>
+            </div>
+
+            <div class="card pillar-card">
+                <div class="pillar-number">02</div>
+                <div class="pillar-icon">&#9878;</div>
+                <h3>Comercial &amp; Precificacao</h3>
+                <ul>
+                    <li>Auditoria e ajuste de precificacao dos servicos</li>
+                    <li>Estruturacao de pacotes e ofertas de alto valor</li>
+                    <li>Avaliacao do time interno</li>
+                    <li>Treinamento comercial para Maira e Andre</li>
+                    <li>Treinamento do time em vendas e atendimento</li>
+                    <li>Scripts de atendimento e follow-up</li>
+                    <li>Implementacao de CRM / gestao de leads</li>
+                </ul>
+            </div>
+
+            <div class="card pillar-card">
+                <div class="pillar-number">03</div>
+                <div class="pillar-icon">&#9881;</div>
+                <h3>Estrategia &amp; Crescimento</h3>
+                <ul>
+                    <li>Reuniao estrategica quinzenal</li>
+                    <li>Dashboard de metricas (seguidores, leads, consultas, faturamento)</li>
+                    <li>Relatorio mensal de performance</li>
+                    <li>Planejamento de lancamentos e campanhas</li>
+                    <li>Estrategia de marca conjunta (casal + clinica)</li>
+                    <li>Consultoria continua de posicionamento</li>
+                    <li>SDR + Social Seller integrados a operacao</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="deliverables-grid">
+            <div class="card deliverable-card">
+                <h4>Conteudo Instagram (por perfil)</h4>
+                <p>12 a 16 posts mensais (feed + reels) com copy, criativo e hashtags estrategicas. Edicao de ate 8 videos/mes. Stories roteirizados semanais. Calendario editorial aprovado antecipadamente.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Funil de Vendas + Trafego</h4>
+                <p>Landing page de alta conversao com otimizacao continua. Campanhas de trafego pago gerenciadas (investimento em midia nao incluso). Testes A/B e relatorios de performance. Livro como lead magnet no funil.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Treinamento Comercial + SDR</h4>
+                <p>Workshops mensais de venda consultiva. Role-play de atendimento. Scripts de WhatsApp e telefone. Acompanhamento da taxa de conversao de leads em consultas. Operacao de SDR integrada.</p>
+            </div>
+            <div class="card deliverable-card">
+                <h4>Dashboard, Estrategia &amp; Suporte</h4>
+                <p>Dashboard de metricas em tempo real. Reuniao quinzenal de 1h. Grupo de WhatsApp para comunicacao agil. Relatorio mensal com KPIs e proximos passos. Consultoria sob demanda.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Roadmap</div>
+            <h2 class="section-title serif">Primeiros 90 dias</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Semana 1-2 &mdash; Imersao</div>
+                <h4>Onboarding + Diagnostico Profundo</h4>
+                <p>Reuniao de imersao com Maira e Andre. Auditoria completa de perfis, site, cursos e processos comerciais. Mapeamento de persona ideal para cada um. Definicao de posicionamento e narrativa de marca. Estrategia de transicao de Maira para longevidade.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Semana 3-4 &mdash; Fundacao</div>
+                <h4>Identidade + Estrutura</h4>
+                <p>Redesign dos perfis Instagram (ambos). Criacao das landing pages (consulta particular Andre + ecossistema Maira). Setup das campanhas de trafego. Inicio do calendario editorial. Primeiro treinamento comercial. Setup do CRM.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Mes 2 &mdash; Aceleracao</div>
+                <h4>Conteudo + Funil Ativo</h4>
+                <p>Producao de conteudo a todo vapor. Funil rodando com trafego pago. Livro integrado como lead magnet. Andre comecando a construir presenca digital consistente. Segundo treinamento comercial.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="time">Mes 3 &mdash; Otimizacao</div>
+                <h4>Metricas + Refinamento</h4>
+                <p>Primeiro relatorio completo de resultados. Otimizacao de campanhas com dados reais. Refinamento de scripts comerciais. Avaliacao da transicao para longevidade. Planejamento do proximo trimestre.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section glow-wrap glow-br">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Investimento</div>
+            <h2 class="section-title serif">Uma parceria de crescimento mutuo</h2>
+        </div>
+
+        <div class="card pricing-card">
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">Mensalidade fixa</p>
+            <div class="pricing-value">R$ 12.000 <span>/mes</span></div>
+            <div class="pricing-period">Contrato de 12 meses &bull; 3 departamentos integrados &bull; 2 perfis gerenciados</div>
+
+            <ul class="pricing-features">
+                <li><span class="check">&#10003;</span> Posicionamento e gestao de marca pessoal (2 perfis)</li>
+                <li><span class="check">&#10003;</span> Conteudo completo: copy, criativos, edicao de video</li>
+                <li><span class="check">&#10003;</span> Calendario editorial estrategico mensal</li>
+                <li><span class="check">&#10003;</span> Funil de vendas com landing page profissional</li>
+                <li><span class="check">&#10003;</span> Gestao de trafego pago (Meta + Google Ads)</li>
+                <li><span class="check">&#10003;</span> Ajuste de precificacao de produtos e servicos</li>
+                <li><span class="check">&#10003;</span> Avaliacao e treinamento do time interno</li>
+                <li><span class="check">&#10003;</span> Treinamento comercial para Maira e Andre</li>
+                <li><span class="check">&#10003;</span> SDR + Social Seller integrados a operacao</li>
+                <li><span class="check">&#10003;</span> Dashboard de metricas em tempo real</li>
+                <li><span class="check">&#10003;</span> Reuniao estrategica quinzenal + relatorio mensal</li>
+                <li><span class="check">&#10003;</span> Consultoria continua + grupo de WhatsApp</li>
+            </ul>
+
+            <div class="vesting-box">
+                <h4>Modelo de Vesting por Faturamento</h4>
+                <p>Nosso crescimento e atrelado ao de voces. A cada 25% de aumento no faturamento, a mensalidade sobe proporcionalmente &mdash; incentivos 100% alinhados.</p>
+                <table class="vesting-table">
+                    <thead>
+                        <tr>
+                            <th>Crescimento</th>
+                            <th>Ajuste</th>
+                            <th>Mensalidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Base (atual)</td>
+                            <td>&mdash;</td>
+                            <td class="vesting-highlight">R$ 12.000</td>
+                        </tr>
+                        <tr>
+                            <td>+25%</td>
+                            <td>+25%</td>
+                            <td class="vesting-highlight">R$ 15.000</td>
+                        </tr>
+                        <tr>
+                            <td>+50%</td>
+                            <td>+50%</td>
+                            <td class="vesting-highlight">R$ 18.000</td>
+                        </tr>
+                        <tr>
+                            <td>+75%</td>
+                            <td>+75%</td>
+                            <td class="vesting-highlight">R$ 21.000</td>
+                        </tr>
+                        <tr>
+                            <td>+100%</td>
+                            <td>+100%</td>
+                            <td class="vesting-highlight">R$ 24.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2 class="serif">Vamos construir isso juntos?</h2>
+    <p>Maira ja tem a audiencia, o livro e a autoridade. Andre tem as credenciais de elite e 20 anos de cirurgia. Juntos, voces sao uma potencia clinica. Falta a estrategia certa para transformar tudo isso em crescimento real.</p>
+    <p class="cta-accent">A Ludus Health e essa estrategia.</p>
+</section>
+
+<footer>
+    <p>Ludus Health &mdash; Proposta Comercial Confidencial &mdash; Abril 2026</p>
+    <p>Preparado exclusivamente para Dra. Maira Soliani e Dr. Andre Del Negro</p>
+</footer>
+
+</body>
+</html>
